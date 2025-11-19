@@ -1,78 +1,32 @@
 import json
 
-LATTICE_TO_AO = {
-    "corrh": "HCM",
-    "corrv": "VCM",
-    "sqfo": "SQFO",
-    "sqfi": "SQFI"
-}
+input_file = "R1_lattice_json_from_pyat.json"
+output_file = "R1_lat.json"
 
-# ---------------------------------------------------
-# Load files
-# ---------------------------------------------------
-with open("ao_R1.json") as f:
-    ao = json.load(f)
+# Load lattice
+with open(input_file, "r") as f:
+    lat = json.load(f)
 
-with open("R1_lattice.json") as f:
-    lattice = json.load(f)
+elements = lat["elements"]
 
-
-# ---------------------------------------------------
-# Build simple counters for each AO family
-# We assume AO list order = lattice order for that family
-# ---------------------------------------------------
-ao_counters = {fam: 0 for fam in LATTICE_TO_AO.values()}
-
-# Extract the device lists (already properly ordered)
-ao_lists = {}
-for fam in LATTICE_TO_AO.values():
-    ao_lists[fam] = ao[fam]["DeviceName"]
-
-
-# ---------------------------------------------------
-# Process the lattice
-# ---------------------------------------------------
-new_lattice = []
-
-for i, elem in enumerate(lattice):
+# Process each element using its index
+for idx, elem in enumerate(elements):
     fam = elem.get("FamName", "")
+    idx2 = idx + 2  # start indexing at 2
 
-    if fam not in LATTICE_TO_AO:
-        # ignore
-        new_lattice.append(elem)
-        continue
+    # Rename rules
+    if fam == "corrh":
+        elem["FamName"] = f"hcm{idx2}"
+    elif fam == "corrv":
+        elem["FamName"] = f"vcm{idx2}"
+    else:
+    # For all other FamNames append index
+        elem["FamName"] = f"{fam}{idx2}"
+    # corrh_ac and corrv_ac remain unchanged unless you want otherwise
+    # If they should also be renamed, tell me and I will update the script.
 
-    # AO family name
-    ao_family = LATTICE_TO_AO[fam]
+# Write modified lattice
+with open(output_file, "w") as f:
+    json.dump(lat, f, indent=2)
 
-    # Which element number inside the family?
-    k = ao_counters[ao_family]
-
-    # Safety check: AO list not exhausted
-    if k >= len(ao_lists[ao_family]):
-        print(f"⚠ AO list exhausted for {ao_family}, index {k}")
-        new_lattice.append(elem)
-        continue
-
-    new_name = ao_lists[ao_family][k]
-
-    # Print only enriched ones
-    print(f"{i:4d}: {fam}  →  {new_name}")
-
-    # Modify element
-    new_elem = elem.copy()
-    new_elem["FamName"] = new_name
-
-    new_lattice.append(new_elem)
-
-    # Increment the AO counter for this magnet family
-    ao_counters[ao_family] += 1
-
-
-# ---------------------------------------------------
-# Write result
-# ---------------------------------------------------
-with open("R1_lattice_enriched.json", "w") as f:
-    json.dump(new_lattice, f, indent=4)
-
-print("\nDone. Enriched file written to R1_lattice_enriched.json")
+print("Done. Output written to", output_file)

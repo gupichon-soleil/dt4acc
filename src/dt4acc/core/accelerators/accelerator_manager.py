@@ -119,17 +119,17 @@ class AcceleratorManager:
             # from lat2db.model.accelerator import Accelerator
             # acc_model = Accelerator(file_name ="bessyii_lattice_json.json", from_json= True)
 
-            bessyii_json_file = "R1_lattice.json"
-            with open(bessyii_json_file, "rt") as fp:
-                ring_lattice = json.load(fp)
+            bessyii_json_file = "R1_lattice_json_from_pyat.json"
+            # with open(bessyii_json_file, "rt") as fp:
+            #     ring_lattice = json.load(fp)
+            #
+            # converted_ring = []
+            # for elem in ring_lattice:
+            #     new_elem = convert_element(elem)
+            #     if new_elem is not None:
+            #         converted_ring.append(new_elem)
 
-            converted_ring = []
-            for elem in ring_lattice:
-                new_elem = convert_element(elem)
-                if new_elem is not None:
-                    converted_ring.append(new_elem)
-
-            acc_model = at.Lattice(converted_ring)
+            acc_model = at.load_json(bessyii_json_file)
             print("Loaded ring with", len(acc_model), "elements.")
             # acc_model = at.load_json(ring_lattice)
 

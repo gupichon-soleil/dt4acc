@@ -192,12 +192,12 @@
         }
       ]
     },
-    "name": "R1-101/MAG/CRCOX-01",
+    "name": "hcm26",
     "pc": "R1-D110210CAB01/MAG/PSIB-01",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "72033a31a44230968f30ad2f"
+      "$oid": "b49019818415089d9b286c8c"
     }
   },
   {
@@ -393,12 +393,12 @@
         }
       ]
     },
-    "name": "R1-101/MAG/CRCOX-02",
+    "name": "hcm81",
     "pc": "R1-D110210CAB01/MAG/PSIB-05",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "a9e8437efff52489932154f3"
+      "$oid": "766eac39415034d41186e5bb"
     }
   },
   {
@@ -594,12 +594,12 @@
         }
       ]
     },
-    "name": "R1-101/MAG/CRCOX-03",
+    "name": "hcm126",
     "pc": "R1-D110210CAB01/MAG/PSIB-02",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "3b0f5980af27851c59493561"
+      "$oid": "9bace9688ceab993f0e536cf"
     }
   },
   {
@@ -795,12 +795,12 @@
         }
       ]
     },
-    "name": "R1-102/MAG/CRCOX-01",
+    "name": "hcm167",
     "pc": "R1-D110210CAB01/MAG/PSIB-07",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "918247c421ee5ebb6c4e0eac"
+      "$oid": "6921db152777bdae88198723"
     }
   },
   {
@@ -996,12 +996,12 @@
         }
       ]
     },
-    "name": "R1-102/MAG/CRCOX-02",
+    "name": "hcm222",
     "pc": "R1-D110210CAB01/MAG/PSIB-11",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "d544777fed42b8a176d97f63"
+      "$oid": "f4f981f367f1cea20f9fc45c"
     }
   },
   {
@@ -1197,12 +1197,12 @@
         }
       ]
     },
-    "name": "R1-102/MAG/CRCOX-03",
+    "name": "hcm267",
     "pc": "R1-D110210CAB01/MAG/PSIB-08",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "342ac1e7f770c8cec7f65ff4"
+      "$oid": "675de60acb22d96a36c4b49e"
     }
   },
   {
@@ -1398,12 +1398,12 @@
         }
       ]
     },
-    "name": "R1-103/MAG/CRCOX-01",
+    "name": "hcm313",
     "pc": "R1-D110310CAB01/MAG/PSIB-01",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "03d348bfc428a369f87daa59"
+      "$oid": "e122bec215ca22b0c08a871f"
     }
   },
   {
@@ -1599,12 +1599,12 @@
         }
       ]
     },
-    "name": "R1-103/MAG/CRCOX-02",
+    "name": "hcm368",
     "pc": "R1-D110310CAB01/MAG/PSIB-05",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "883b8459a99b496bc5f3ff82"
+      "$oid": "8544e8516726ff5cf99f696c"
     }
   },
   {
@@ -1800,12 +1800,12 @@
         }
       ]
     },
-    "name": "R1-103/MAG/CRCOX-03",
+    "name": "hcm413",
     "pc": "R1-D110310CAB01/MAG/PSIB-02",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "d7443ac1fb2ff7b0943bafa7"
+      "$oid": "fe5fd51fcbd3026b168d1b5d"
     }
   },
   {
@@ -2001,12 +2001,12 @@
         }
       ]
     },
-    "name": "R1-104/MAG/CRCOX-01",
+    "name": "hcm454",
     "pc": "R1-D110310CAB01/MAG/PSIB-07",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "2672b941199369e06ddd7ed5"
+      "$oid": "e162d9c99439cc39c7d0e050"
     }
   },
   {
@@ -2202,12 +2202,12 @@
         }
       ]
     },
-    "name": "R1-104/MAG/CRCOX-02",
+    "name": "hcm509",
     "pc": "R1-D110310CAB01/MAG/PSIB-11",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "2747ac835230b700e95ace71"
+      "$oid": "87573f439eb0ef013b87abc9"
     }
   },
   {
@@ -2403,12 +2403,12 @@
         }
       ]
     },
-    "name": "R1-104/MAG/CRCOX-03",
+    "name": "hcm554",
     "pc": "R1-D110310CAB01/MAG/PSIB-08",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "dfba5f13e8873d954b9f9174"
+      "$oid": "013c184732a656e0c077e4f4"
     }
   },
   {
@@ -2604,12 +2604,12 @@
         }
       ]
     },
-    "name": "R1-105/MAG/CRCOX-01",
+    "name": "hcm597",
     "pc": "R1-D110610CAB01/MAG/PSIB-01",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "16d52f7e7867896756bd6348"
+      "$oid": "4e180e693657a411b27e0e26"
     }
   },
   {
@@ -2805,12 +2805,12 @@
         }
       ]
     },
-    "name": "R1-105/MAG/CRCOX-02",
+    "name": "hcm652",
     "pc": "R1-D110610CAB01/MAG/PSIB-05",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "7c4e4f8a88c153c1812fcfad"
+      "$oid": "62562acd347db4f01191d69b"
     }
   },
   {
@@ -3006,12 +3006,12 @@
         }
       ]
     },
-    "name": "R1-105/MAG/CRCOX-03",
+    "name": "hcm697",
     "pc": "R1-D110610CAB01/MAG/PSIB-02",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "37ae0659a121b7bc2ccf9809"
+      "$oid": "3c3e56162f4822786c8a7996"
     }
   },
   {
@@ -3207,12 +3207,12 @@
         }
       ]
     },
-    "name": "R1-106/MAG/CRCOX-01",
+    "name": "hcm738",
     "pc": "R1-D110610CAB01/MAG/PSIB-07",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "230d3ddecfa59bd0904ee1c0"
+      "$oid": "d97a191560db24985aba2ed3"
     }
   },
   {
@@ -3408,12 +3408,12 @@
         }
       ]
     },
-    "name": "R1-106/MAG/CRCOX-02",
+    "name": "hcm793",
     "pc": "R1-D110610CAB01/MAG/PSIB-11",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "6d481503639944292fa13fad"
+      "$oid": "160811d0c8f1483ff6e39f3e"
     }
   },
   {
@@ -3609,12 +3609,12 @@
         }
       ]
     },
-    "name": "R1-106/MAG/CRCOX-03",
+    "name": "hcm838",
     "pc": "R1-D110610CAB01/MAG/PSIB-08",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "e7a4c5ec1e4e1ddae0d87874"
+      "$oid": "7542cfff746db4e838ff98b9"
     }
   },
   {
@@ -3810,12 +3810,12 @@
         }
       ]
     },
-    "name": "R1-107/MAG/CRCOX-01",
+    "name": "hcm879",
     "pc": "R1-D110710CAB01/MAG/PSIB-01",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "13bdd43a9b61b6a344735eb0"
+      "$oid": "bb74045d294e5036cb53d2b6"
     }
   },
   {
@@ -4011,12 +4011,12 @@
         }
       ]
     },
-    "name": "R1-107/MAG/CRCOX-02",
+    "name": "hcm934",
     "pc": "R1-D110710CAB01/MAG/PSIB-05",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "73558cef10217557e20f7a81"
+      "$oid": "f5fbb009ebfcb6bb8a16ff62"
     }
   },
   {
@@ -4212,12 +4212,12 @@
         }
       ]
     },
-    "name": "R1-107/MAG/CRCOX-03",
+    "name": "hcm979",
     "pc": "R1-D110710CAB01/MAG/PSIB-02",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "8d770f929713681ff150e2f7"
+      "$oid": "d0292eb424b3eb73c347d165"
     }
   },
   {
@@ -4413,12 +4413,12 @@
         }
       ]
     },
-    "name": "R1-108/MAG/CRCOX-01",
+    "name": "hcm1023",
     "pc": "R1-D110710CAB01/MAG/PSIB-07",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "3c1ee184630804d73b2859f3"
+      "$oid": "8175cc0d5f8adbc53cce709f"
     }
   },
   {
@@ -4614,12 +4614,12 @@
         }
       ]
     },
-    "name": "R1-108/MAG/CRCOX-02",
+    "name": "hcm1078",
     "pc": "R1-D110710CAB01/MAG/PSIB-11",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "ac737dff7266e0bd77e6aba1"
+      "$oid": "3669530da34bafb0b3ed4a85"
     }
   },
   {
@@ -4815,12 +4815,12 @@
         }
       ]
     },
-    "name": "R1-108/MAG/CRCOX-03",
+    "name": "hcm1123",
     "pc": "R1-D110710CAB01/MAG/PSIB-08",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "6c3ad38703833911f68e6c54"
+      "$oid": "c3ebbceed7452933fba457e3"
     }
   },
   {
@@ -5016,12 +5016,12 @@
         }
       ]
     },
-    "name": "R1-109/MAG/CRCOX-01",
+    "name": "hcm1164",
     "pc": "R1-D110910CAB01/MAG/PSIB-01",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "e084892c833a74cc628cb968"
+      "$oid": "3d7305d50cb50fc213fea79c"
     }
   },
   {
@@ -5217,12 +5217,12 @@
         }
       ]
     },
-    "name": "R1-109/MAG/CRCOX-02",
+    "name": "hcm1219",
     "pc": "R1-D110910CAB01/MAG/PSIB-05",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "a7c00af32afb2b816fabc057"
+      "$oid": "d94cffa7361f1e5635fe9dbe"
     }
   },
   {
@@ -5418,12 +5418,12 @@
         }
       ]
     },
-    "name": "R1-109/MAG/CRCOX-03",
+    "name": "hcm1264",
     "pc": "R1-D110910CAB01/MAG/PSIB-02",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "e941874a6c59f57ebb040a29"
+      "$oid": "4de46875e344132967538745"
     }
   },
   {
@@ -5619,12 +5619,12 @@
         }
       ]
     },
-    "name": "R1-110/MAG/CRCOX-01",
+    "name": "hcm1308",
     "pc": "R1-D110910CAB01/MAG/PSIB-07",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "ace3b965d2750815e7ee5342"
+      "$oid": "8f60ef747353b12973cf1f30"
     }
   },
   {
@@ -5820,12 +5820,12 @@
         }
       ]
     },
-    "name": "R1-110/MAG/CRCOX-02",
+    "name": "hcm1363",
     "pc": "R1-D110910CAB01/MAG/PSIB-11",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "69b855376ce17f9debdf1f4a"
+      "$oid": "0c7a8f81d0af47a2de8cf3c9"
     }
   },
   {
@@ -6021,12 +6021,12 @@
         }
       ]
     },
-    "name": "R1-110/MAG/CRCOX-03",
+    "name": "hcm1408",
     "pc": "R1-D110910CAB01/MAG/PSIB-08",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "9ec4a5a44e7fc0642c0d2102"
+      "$oid": "85b104378b16da6650fe1094"
     }
   },
   {
@@ -6222,12 +6222,12 @@
         }
       ]
     },
-    "name": "R1-111/MAG/CRCOX-01",
+    "name": "hcm1449",
     "pc": "R1-D111210CAB01/MAG/PSIB-01",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "4673f1eb5599d6306d45e895"
+      "$oid": "de815531727d638943c0f63a"
     }
   },
   {
@@ -6423,12 +6423,12 @@
         }
       ]
     },
-    "name": "R1-111/MAG/CRCOX-02",
+    "name": "hcm1504",
     "pc": "R1-D111210CAB01/MAG/PSIB-05",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "10cb53262a5230551dc32db7"
+      "$oid": "dff6a73c7965218b6be741c1"
     }
   },
   {
@@ -6624,12 +6624,12 @@
         }
       ]
     },
-    "name": "R1-111/MAG/CRCOX-03",
+    "name": "hcm1549",
     "pc": "R1-D111210CAB01/MAG/PSIB-02",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "07dd09f195673b28e5bf06c6"
+      "$oid": "549799647812b0498d8f92ca"
     }
   },
   {
@@ -6825,12 +6825,12 @@
         }
       ]
     },
-    "name": "R1-112/MAG/CRCOX-01",
+    "name": "hcm1593",
     "pc": "R1-D111210CAB01/MAG/PSIB-07",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "86599b02c221f8bfbe1b5e9e"
+      "$oid": "40cabf63925a723de06d16e2"
     }
   },
   {
@@ -7026,12 +7026,12 @@
         }
       ]
     },
-    "name": "R1-112/MAG/CRCOX-02",
+    "name": "hcm1648",
     "pc": "R1-D111210CAB01/MAG/PSIB-11",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "ea7f2c67c0ff337913326213"
+      "$oid": "fe864f8ac1048be58ae7c01a"
     }
   },
   {
@@ -7227,12 +7227,12 @@
         }
       ]
     },
-    "name": "R1-112/MAG/CRCOX-03",
+    "name": "hcm1693",
     "pc": "R1-D111210CAB01/MAG/PSIB-08",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
-      "$oid": "00f3cd8e9feed1484794d45a"
+      "$oid": "982d6cb753ed2e083959889b"
     }
   },
   {
@@ -7428,12 +7428,12 @@
         }
       ]
     },
-    "name": "R1-101/MAG/CRCOY-01",
+    "name": "vcm27",
     "pc": "R1-D110210CAB01/MAG/PSIB-03",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "5a43f9da0075d1b5b3402d6b"
+      "$oid": "90f60d13af8b35fe1d91de83"
     }
   },
   {
@@ -7629,12 +7629,12 @@
         }
       ]
     },
-    "name": "R1-101/MAG/CRCOY-02",
+    "name": "vcm75",
     "pc": "R1-D110210CAB01/MAG/PSIB-06",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "48db20c010c9f06b783c0c4b"
+      "$oid": "0350434124e1efa4bed8003f"
     }
   },
   {
@@ -7830,12 +7830,12 @@
         }
       ]
     },
-    "name": "R1-101/MAG/CRCOY-03",
+    "name": "vcm125",
     "pc": "R1-D110210CAB01/MAG/PSIB-04",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "dc3ab99759140cbcaf7752d5"
+      "$oid": "1a89c4d575fd97ce08554c95"
     }
   },
   {
@@ -8031,12 +8031,12 @@
         }
       ]
     },
-    "name": "R1-102/MAG/CRCOY-01",
+    "name": "vcm168",
     "pc": "R1-D110210CAB01/MAG/PSIB-09",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "3a8a97e1348d56ce462060e4"
+      "$oid": "3ba80229d29328bf2c737c10"
     }
   },
   {
@@ -8232,12 +8232,12 @@
         }
       ]
     },
-    "name": "R1-102/MAG/CRCOY-02",
+    "name": "vcm216",
     "pc": "R1-D110210CAB01/MAG/PSIB-12",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "9a3460325cfe619cfed289dc"
+      "$oid": "1e414af791d021ff40cddb07"
     }
   },
   {
@@ -8433,12 +8433,12 @@
         }
       ]
     },
-    "name": "R1-102/MAG/CRCOY-03",
+    "name": "vcm266",
     "pc": "R1-D110210CAB01/MAG/PSIB-10",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "7661c678136c33bea07d02cf"
+      "$oid": "f5e4e8a4c8003579511587ac"
     }
   },
   {
@@ -8634,12 +8634,12 @@
         }
       ]
     },
-    "name": "R1-103/MAG/CRCOY-01",
+    "name": "vcm314",
     "pc": "R1-D110310CAB01/MAG/PSIB-03",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "9682a7581441c559504899d9"
+      "$oid": "8647ad75d84e0a0c9b6e9ac6"
     }
   },
   {
@@ -8835,12 +8835,12 @@
         }
       ]
     },
-    "name": "R1-103/MAG/CRCOY-02",
+    "name": "vcm362",
     "pc": "R1-D110310CAB01/MAG/PSIB-06",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "509ec2a1f28d1128f5e4faa7"
+      "$oid": "0923094ca5bb2aafd12ab48c"
     }
   },
   {
@@ -9036,12 +9036,12 @@
         }
       ]
     },
-    "name": "R1-103/MAG/CRCOY-03",
+    "name": "vcm412",
     "pc": "R1-D110310CAB01/MAG/PSIB-04",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "79db042d1d9be3482e8c83e3"
+      "$oid": "cb3f17b102fb51d470d371c5"
     }
   },
   {
@@ -9237,12 +9237,12 @@
         }
       ]
     },
-    "name": "R1-104/MAG/CRCOY-01",
+    "name": "vcm455",
     "pc": "R1-D110310CAB01/MAG/PSIB-09",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "ce51297be36bcc1e5217d9d2"
+      "$oid": "e3958106b71e9aebc4b09ee3"
     }
   },
   {
@@ -9438,12 +9438,12 @@
         }
       ]
     },
-    "name": "R1-104/MAG/CRCOY-02",
+    "name": "vcm503",
     "pc": "R1-D110310CAB01/MAG/PSIB-12",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "b1a4596cbdb805de579dff0a"
+      "$oid": "4a589cbe4a1afd5e46a4e7d5"
     }
   },
   {
@@ -9639,12 +9639,12 @@
         }
       ]
     },
-    "name": "R1-104/MAG/CRCOY-03",
+    "name": "vcm553",
     "pc": "R1-D110310CAB01/MAG/PSIB-10",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "22642d0bff48c89cd6fbe329"
+      "$oid": "6dcd512719d2601e55b2ce87"
     }
   },
   {
@@ -9840,12 +9840,12 @@
         }
       ]
     },
-    "name": "R1-105/MAG/CRCOY-01",
+    "name": "vcm598",
     "pc": "R1-D110610CAB01/MAG/PSIB-03",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "c387426aa52e124d8d72c416"
+      "$oid": "70985a3a39b799ca2f56c89b"
     }
   },
   {
@@ -10041,12 +10041,12 @@
         }
       ]
     },
-    "name": "R1-105/MAG/CRCOY-02",
+    "name": "vcm646",
     "pc": "R1-D110610CAB01/MAG/PSIB-06",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "17c0b28e99bb7316f0115cec"
+      "$oid": "2cc314d96e40c7087e9ae6df"
     }
   },
   {
@@ -10242,12 +10242,12 @@
         }
       ]
     },
-    "name": "R1-105/MAG/CRCOY-03",
+    "name": "vcm696",
     "pc": "R1-D110610CAB01/MAG/PSIB-04",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "b771f703392245cd21c8f3d4"
+      "$oid": "1cc386485d6962a200039626"
     }
   },
   {
@@ -10443,12 +10443,12 @@
         }
       ]
     },
-    "name": "R1-106/MAG/CRCOY-01",
+    "name": "vcm739",
     "pc": "R1-D110610CAB01/MAG/PSIB-09",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "8cb9c0e9e7498b89873d5d0a"
+      "$oid": "aef52586180ca1de2f476617"
     }
   },
   {
@@ -10644,12 +10644,12 @@
         }
       ]
     },
-    "name": "R1-106/MAG/CRCOY-02",
+    "name": "vcm787",
     "pc": "R1-D110610CAB01/MAG/PSIB-12",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "c5595d9f79c124e6f4556758"
+      "$oid": "cd8001b1ef4b1b7d0742dded"
     }
   },
   {
@@ -10845,12 +10845,12 @@
         }
       ]
     },
-    "name": "R1-106/MAG/CRCOY-03",
+    "name": "vcm837",
     "pc": "R1-D110610CAB01/MAG/PSIB-10",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "54852b90aa69e57232b50f7d"
+      "$oid": "4fd5fab0ab947c74d3e462e9"
     }
   },
   {
@@ -11046,12 +11046,12 @@
         }
       ]
     },
-    "name": "R1-107/MAG/CRCOY-01",
+    "name": "vcm880",
     "pc": "R1-D110710CAB01/MAG/PSIB-03",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "e4b742e0cd314a27c519fe64"
+      "$oid": "15796cf37657fbae3a5c0357"
     }
   },
   {
@@ -11247,12 +11247,12 @@
         }
       ]
     },
-    "name": "R1-107/MAG/CRCOY-02",
+    "name": "vcm928",
     "pc": "R1-D110710CAB01/MAG/PSIB-06",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "fc40acae226304e0a58fceae"
+      "$oid": "91fa1a5971dc57c169e91558"
     }
   },
   {
@@ -11448,12 +11448,12 @@
         }
       ]
     },
-    "name": "R1-107/MAG/CRCOY-03",
+    "name": "vcm978",
     "pc": "R1-D110710CAB01/MAG/PSIB-04",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "b8dbb7206904663fa9cbd3a2"
+      "$oid": "7d76a6b588b39c420ad70d44"
     }
   },
   {
@@ -11649,12 +11649,12 @@
         }
       ]
     },
-    "name": "R1-108/MAG/CRCOY-01",
+    "name": "vcm1024",
     "pc": "R1-D110710CAB01/MAG/PSIB-09",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "d7aec9e9c6b6711a21094905"
+      "$oid": "75a6cf5eeb8d9692361c72f6"
     }
   },
   {
@@ -11850,12 +11850,12 @@
         }
       ]
     },
-    "name": "R1-108/MAG/CRCOY-02",
+    "name": "vcm1072",
     "pc": "R1-D110710CAB01/MAG/PSIB-12",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "c3bc02971fa06df979771f80"
+      "$oid": "bdaafc6837b857755ed8dd0d"
     }
   },
   {
@@ -12051,12 +12051,12 @@
         }
       ]
     },
-    "name": "R1-108/MAG/CRCOY-03",
+    "name": "vcm1122",
     "pc": "R1-D110710CAB01/MAG/PSIB-10",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "80dcaf68873ff50d9b06af11"
+      "$oid": "7fcc63d80c13ee5ca7d66036"
     }
   },
   {
@@ -12252,12 +12252,12 @@
         }
       ]
     },
-    "name": "R1-109/MAG/CRCOY-01",
+    "name": "vcm1165",
     "pc": "R1-D110910CAB01/MAG/PSIB-03",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "baf36485d40bc0afaead6c04"
+      "$oid": "d2dfb2fbfaabf685bf5c7f1b"
     }
   },
   {
@@ -12453,12 +12453,12 @@
         }
       ]
     },
-    "name": "R1-109/MAG/CRCOY-02",
+    "name": "vcm1213",
     "pc": "R1-D110910CAB01/MAG/PSIB-06",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "3cd4738d724baa227de385d4"
+      "$oid": "5f417a0b06ce8e8f0547b84e"
     }
   },
   {
@@ -12654,12 +12654,12 @@
         }
       ]
     },
-    "name": "R1-109/MAG/CRCOY-03",
+    "name": "vcm1263",
     "pc": "R1-D110910CAB01/MAG/PSIB-04",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "7fcd17312ed6384aed3475e5"
+      "$oid": "0473c1f967751909295912ff"
     }
   },
   {
@@ -12855,12 +12855,12 @@
         }
       ]
     },
-    "name": "R1-110/MAG/CRCOY-01",
+    "name": "vcm1309",
     "pc": "R1-D110910CAB01/MAG/PSIB-09",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "13abf2d2dcb59ed292f103da"
+      "$oid": "6c2aff7c56e5429cf60b9646"
     }
   },
   {
@@ -13056,12 +13056,12 @@
         }
       ]
     },
-    "name": "R1-110/MAG/CRCOY-02",
+    "name": "vcm1357",
     "pc": "R1-D110910CAB01/MAG/PSIB-12",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "76384548a786aa5f4300b587"
+      "$oid": "1ad0e6b2f1cdb4c139bc0fae"
     }
   },
   {
@@ -13257,12 +13257,12 @@
         }
       ]
     },
-    "name": "R1-110/MAG/CRCOY-03",
+    "name": "vcm1407",
     "pc": "R1-D110910CAB01/MAG/PSIB-10",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "da5b05409df81076e0948550"
+      "$oid": "e22b1ed70f83b2570fdd39ed"
     }
   },
   {
@@ -13458,12 +13458,12 @@
         }
       ]
     },
-    "name": "R1-111/MAG/CRCOY-01",
+    "name": "vcm1450",
     "pc": "R1-D111210CAB01/MAG/PSIB-03",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "26731a46b63d448c496167eb"
+      "$oid": "7d3fb0ec45aa98024c9cb5d9"
     }
   },
   {
@@ -13659,12 +13659,12 @@
         }
       ]
     },
-    "name": "R1-111/MAG/CRCOY-02",
+    "name": "vcm1498",
     "pc": "R1-D111210CAB01/MAG/PSIB-06",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "b364709b9ec2348709fdbb31"
+      "$oid": "f4bb6079ed5a12bee36b0085"
     }
   },
   {
@@ -13860,12 +13860,12 @@
         }
       ]
     },
-    "name": "R1-111/MAG/CRCOY-03",
+    "name": "vcm1548",
     "pc": "R1-D111210CAB01/MAG/PSIB-04",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "3a5345522dbef717c730d958"
+      "$oid": "a55629466d1ce63538e233f2"
     }
   },
   {
@@ -14061,12 +14061,12 @@
         }
       ]
     },
-    "name": "R1-112/MAG/CRCOY-01",
+    "name": "vcm1594",
     "pc": "R1-D111210CAB01/MAG/PSIB-09",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "d9dcda47a1bd2b657bf102e0"
+      "$oid": "6a7bd1b39a797f81b36168fe"
     }
   },
   {
@@ -14262,12 +14262,12 @@
         }
       ]
     },
-    "name": "R1-112/MAG/CRCOY-02",
+    "name": "vcm1642",
     "pc": "R1-D111210CAB01/MAG/PSIB-12",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "525e71de0d74074a99df3f7a"
+      "$oid": "dcdf75a083d4729634861b69"
     }
   },
   {
@@ -14463,402 +14463,3132 @@
         }
       ]
     },
-    "name": "R1-112/MAG/CRCOY-03",
+    "name": "vcm1692",
     "pc": "R1-D111210CAB01/MAG/PSIB-10",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
-      "$oid": "7902eb8f652a5cd2fac1bbd0"
+      "$oid": "7d90a99d4f25af2e7e7c418c"
     }
   },
   {
     "backward_curve": {
       "curve": [
         {
-          "dep": -31.526106744237897,
-          "indep": 285.996642857143
+          "indep": 513.696725,
+          "dep": -27.630869913499996
         },
         {
-          "dep": -29.29560830767525,
-          "indep": 260.01155
+          "indep": 467.0124916667,
+          "dep": -25.343432835
         },
         {
-          "dep": -22.238758205834852,
-          "indep": 195.02565
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
         },
         {
-          "dep": -14.8433721544865,
-          "indep": 130.040257142857
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
         },
         {
-          "dep": -7.4405631149200495,
-          "indep": 65.0672928571428
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
         },
         {
-          "dep": -0.0288459807508,
-          "indep": 0.0
+          "indep": 0.0,
+          "dep": -0.018955449
         }
       ]
     },
     "forward_curve": {
       "curve": [
         {
-          "dep": -31.526106744237897,
-          "indep": 285.996642857143
+          "indep": 513.696725,
+          "dep": -27.630869913499996
         },
         {
-          "dep": -29.29560830767525,
-          "indep": 260.01155
+          "indep": 467.0124916667,
+          "dep": -25.343432835
         },
         {
-          "dep": -22.238758205834852,
-          "indep": 195.02565
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
         },
         {
-          "dep": -14.8433721544865,
-          "indep": 130.040257142857
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
         },
         {
-          "dep": -7.4405631149200495,
-          "indep": 65.0672928571428
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
         },
         {
-          "dep": -0.0288459807508,
-          "indep": 0.0
+          "indep": 0.0,
+          "dep": -0.018955449
         }
       ]
     },
-    "name": "R1-1/MAG/CRSQFO-01",
-    "pc": "R1-D100101CAB15/MAG/PSDD-01",
-    "subtype": "O-dont-understand",
+    "name": "sqfi73",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
-      "$oid": "782e5b01c6294c94da3da605"
+      "$oid": "2878af169dcf992a76b56623"
     }
   },
   {
     "backward_curve": {
       "curve": [
         {
-          "dep": -31.51875734712425,
-          "indep": 285.9967
+          "indep": 513.696725,
+          "dep": -27.630869913499996
         },
         {
-          "dep": -29.28421894878165,
-          "indep": 260.0118
+          "indep": 467.0124916667,
+          "dep": -25.343432835
         },
         {
-          "dep": -22.230091697389298,
-          "indep": 195.02496
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
         },
         {
-          "dep": -14.83781552821035,
-          "indep": 130.03984
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
         },
         {
-          "dep": -7.437520381450849,
-          "indep": 65.067062
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
         },
         {
-          "dep": -0.028549928146035,
-          "indep": 0.0
+          "indep": 0.0,
+          "dep": -0.018955449
         }
       ]
     },
     "forward_curve": {
       "curve": [
         {
-          "dep": -31.51875734712425,
-          "indep": 285.9967
+          "indep": 513.696725,
+          "dep": -27.630869913499996
         },
         {
-          "dep": -29.28421894878165,
-          "indep": 260.0118
+          "indep": 467.0124916667,
+          "dep": -25.343432835
         },
         {
-          "dep": -22.230091697389298,
-          "indep": 195.02496
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
         },
         {
-          "dep": -14.83781552821035,
-          "indep": 130.03984
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
         },
         {
-          "dep": -7.437520381450849,
-          "indep": 65.067062
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
         },
         {
-          "dep": -0.028549928146035,
-          "indep": 0.0
+          "indep": 0.0,
+          "dep": -0.018955449
         }
       ]
     },
-    "name": "R1-107S/MAG/CRSQFO-01",
-    "pc": "R1-D110610CAB13/MAG/PSPI-04",
-    "subtype": "O-dont-understand",
+    "name": "sqfi74",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
-      "$oid": "d9b55eacd894025cfea79b4f"
+      "$oid": "39d662324d2f3030e0307a53"
     }
   },
   {
     "backward_curve": {
       "curve": [
         {
-          "dep": -31.54101168720305,
-          "indep": 285.9971
+          "indep": 513.696725,
+          "dep": -27.630869913499996
         },
         {
-          "dep": -29.2963106225791,
-          "indep": 260.0122
+          "indep": 467.0124916667,
+          "dep": -25.343432835
         },
         {
-          "dep": -22.2392706690997,
-          "indep": 195.02496
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
         },
         {
-          "dep": -14.843942173607548,
-          "indep": 130.03984
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
         },
         {
-          "dep": -7.440591389438899,
-          "indep": 65.067062
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
         },
         {
-          "dep": -0.024157385226449998,
-          "indep": 0.0
+          "indep": 0.0,
+          "dep": -0.018955449
         }
       ]
     },
     "forward_curve": {
       "curve": [
         {
-          "dep": -31.54101168720305,
-          "indep": 285.9971
+          "indep": 513.696725,
+          "dep": -27.630869913499996
         },
         {
-          "dep": -29.2963106225791,
-          "indep": 260.0122
+          "indep": 467.0124916667,
+          "dep": -25.343432835
         },
         {
-          "dep": -22.2392706690997,
-          "indep": 195.02496
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
         },
         {
-          "dep": -14.843942173607548,
-          "indep": 130.03984
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
         },
         {
-          "dep": -7.440591389438899,
-          "indep": 65.067062
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
         },
         {
-          "dep": -0.024157385226449998,
-          "indep": 0.0
+          "indep": 0.0,
+          "dep": -0.018955449
         }
       ]
     },
-    "name": "R1-108S/MAG/CRSQFO-01",
-    "pc": "R1-D110810CAB13/MAG/PSPI-01",
-    "subtype": "O-dont-understand",
+    "name": "sqfi76",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
-      "$oid": "b2a60e6b120a8a28eefb008b"
+      "$oid": "ebc3d4f15c0a7506fe31b7a7"
     }
   },
   {
     "backward_curve": {
       "curve": [
         {
-          "dep": -31.516770717990898,
-          "indep": 285.9963
+          "indep": 513.696725,
+          "dep": -27.630869913499996
         },
         {
-          "dep": -29.29081810562725,
-          "indep": 260.0115
+          "indep": 467.0124916667,
+          "dep": -25.343432835
         },
         {
-          "dep": -22.23510121675055,
-          "indep": 195.02496
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
         },
         {
-          "dep": -14.8411592087124,
-          "indep": 130.03984
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
         },
         {
-          "dep": -7.439196416028599,
-          "indep": 65.067062
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
         },
         {
-          "dep": -0.027200725629349998,
-          "indep": 0.0
+          "indep": 0.0,
+          "dep": -0.018955449
         }
       ]
     },
     "forward_curve": {
       "curve": [
         {
-          "dep": -31.516770717990898,
-          "indep": 285.9963
+          "indep": 513.696725,
+          "dep": -27.630869913499996
         },
         {
-          "dep": -29.29081810562725,
-          "indep": 260.0115
+          "indep": 467.0124916667,
+          "dep": -25.343432835
         },
         {
-          "dep": -22.23510121675055,
-          "indep": 195.02496
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
         },
         {
-          "dep": -14.8411592087124,
-          "indep": 130.03984
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
         },
         {
-          "dep": -7.439196416028599,
-          "indep": 65.067062
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
         },
         {
-          "dep": -0.027200725629349998,
-          "indep": 0.0
+          "indep": 0.0,
+          "dep": -0.018955449
         }
       ]
     },
-    "name": "R1-110S/MAG/CRSQFO-01",
-    "pc": "R1-D110910CAB13/MAG/PSPI-04",
-    "subtype": "O-dont-understand",
+    "name": "sqfi77",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
-      "$oid": "2b03ea77cb8268d792664a64"
+      "$oid": "d544afab865a91c5625588fe"
     }
   },
   {
     "backward_curve": {
       "curve": [
         {
-          "dep": -31.527697682403048,
-          "indep": 285.9963
+          "indep": 513.696725,
+          "dep": -27.630869913499996
         },
         {
-          "dep": -29.3137852104988,
-          "indep": 260.01115
+          "indep": 467.0124916667,
+          "dep": -25.343432835
         },
         {
-          "dep": -22.252535892000395,
-          "indep": 195.02496
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
         },
         {
-          "dep": -14.852796250010849,
-          "indep": 130.03984
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
         },
         {
-          "dep": -7.4450295342307005,
-          "indep": 65.067062
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
         },
         {
-          "dep": -0.030523632940265,
-          "indep": 0.0
+          "indep": 0.0,
+          "dep": -0.018955449
         }
       ]
     },
     "forward_curve": {
       "curve": [
         {
-          "dep": -31.527697682403048,
-          "indep": 285.9963
+          "indep": 513.696725,
+          "dep": -27.630869913499996
         },
         {
-          "dep": -29.3137852104988,
-          "indep": 260.01115
+          "indep": 467.0124916667,
+          "dep": -25.343432835
         },
         {
-          "dep": -22.252535892000395,
-          "indep": 195.02496
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
         },
         {
-          "dep": -14.852796250010849,
-          "indep": 130.03984
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
         },
         {
-          "dep": -7.4450295342307005,
-          "indep": 65.067062
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
         },
         {
-          "dep": -0.030523632940265,
-          "indep": 0.0
+          "indep": 0.0,
+          "dep": -0.018955449
         }
       ]
     },
-    "name": "R1-111S/MAG/CRSQFO-01",
-    "pc": "R1-D111110CAB13/MAG/PSPI-01",
-    "subtype": "O-dont-understand",
+    "name": "sqfi214",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
-      "$oid": "56b294ec4d2ded8849497efe"
+      "$oid": "62e2dcada547ed4d9d245e5d"
     }
   },
   {
     "backward_curve": {
       "curve": [
         {
-          "dep": -31.51597212941665,
-          "indep": 285.99705
+          "indep": 513.696725,
+          "dep": -27.630869913499996
         },
         {
-          "dep": -29.294214957006346,
-          "indep": 260.01205
+          "indep": 467.0124916667,
+          "dep": -25.343432835
         },
         {
-          "dep": -22.23767981779745,
-          "indep": 195.02496
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
         },
         {
-          "dep": -14.84288033551545,
-          "indep": 130.03984
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
         },
         {
-          "dep": -7.440059138418749,
-          "indep": 65.067062
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
         },
         {
-          "dep": -0.029653501134825,
-          "indep": 0.0
+          "indep": 0.0,
+          "dep": -0.018955449
         }
       ]
     },
     "forward_curve": {
       "curve": [
         {
-          "dep": -31.51597212941665,
-          "indep": 285.99705
+          "indep": 513.696725,
+          "dep": -27.630869913499996
         },
         {
-          "dep": -29.294214957006346,
-          "indep": 260.01205
+          "indep": 467.0124916667,
+          "dep": -25.343432835
         },
         {
-          "dep": -22.23767981779745,
-          "indep": 195.02496
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
         },
         {
-          "dep": -14.84288033551545,
-          "indep": 130.03984
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
         },
         {
-          "dep": -7.440059138418749,
-          "indep": 65.067062
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
         },
         {
-          "dep": -0.029653501134825,
-          "indep": 0.0
+          "indep": 0.0,
+          "dep": -0.018955449
         }
       ]
     },
-    "name": "R1-112S/MAG/CRSQFO-01",
-    "pc": "R1-D111110CAB13/MAG/PSPI-04",
-    "subtype": "O-dont-understand",
+    "name": "sqfi215",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
-      "$oid": "0cad7930be1856028a24938d"
+      "$oid": "b3d73be297b10d745fcb1eaa"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi217",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "ecf67a85c508a73815f045e5"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi218",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "ca8f509f561be3fcabe7ba37"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi360",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "f08960e5c324324e62101235"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi361",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "851ba6d9a7f829304c4389a7"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi363",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "8c7c3441fce6c99bca85589d"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi364",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "3f46ba7f91e60f56070c217e"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi501",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "87a50291f6b619261aa05692"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi502",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "55f609e3e8ab037e7786f67d"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi504",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "3c3f2722295470685aa50cb2"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi505",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "9824bb88f4c0f8584c625bf1"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi644",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "b3f5657971446d67e4007e86"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi645",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "e1f84601f6f2824c2d48f968"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi647",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "21cc3149012a1216ee95b621"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi648",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "9aec74c2e18070cf86362ef8"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi785",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "68f9a12e22c4ff515357aca7"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi786",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "38a3820abd0f0abeb85ff6f1"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi788",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "4d3c7462515ab4c31c2febb9"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi789",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "840266fb7ba451ae6bf24b5a"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi926",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "8de88cb63ca0374c466c3176"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi927",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "7a1d4dfb144ea6137f9f0345"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi929",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "9a3dab299367d25630932946"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi930",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "834b39dafae99b8173987206"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi1070",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "a398b348ef061518ada6fc20"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi1071",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "76355d9a66a0600223b20d95"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi1073",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "e2d3c2a0a4f6a94aa9599b57"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi1074",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "6cfd221234edff79a9bddb0d"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi1211",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "156ae9d9c468be51f1578f52"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi1212",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "4a1b8e62b2c053a4f0b3a9b8"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi1214",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "a730535e9c457dfa0e202473"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi1215",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "3739a0b6c2d2d6388431a8bd"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi1355",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "6046cde57e69dd242f07fec5"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi1356",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "8e775883e8d04532aedc11d3"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi1358",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "ed51aa37fd51c37cf49220b6"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi1359",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "570fb23d80bb6c2fde6a3944"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi1496",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "989a00649a62c6ff7d579875"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi1497",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "77d85737e05c2f5f42ef31bb"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi1499",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "9cfcb31f828dc464ae336b87"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi1500",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "0277662ab148645ee082e3e1"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi1640",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "e546d0c84915351ce83472a8"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi1641",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "0da66192b37c9bf0214e57fb"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi1643",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "3bea941a5a39084a323314b8"
+    }
+  },
+  {
+    "backward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "forward_curve": {
+      "curve": [
+        {
+          "indep": 513.696725,
+          "dep": -27.630869913499996
+        },
+        {
+          "indep": 467.0124916667,
+          "dep": -25.343432835
+        },
+        {
+          "indep": 350.2990416667,
+          "dep": -19.0493868975
+        },
+        {
+          "indep": 233.5168916667,
+          "dep": -12.707522989749998
+        },
+        {
+          "indep": 116.7971333333,
+          "dep": -6.364506241999999
+        },
+        {
+          "indep": 0.0,
+          "dep": -0.018955449
+        }
+      ]
+    },
+    "name": "sqfi1644",
+    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "subtype": "I-dont-understand",
+    "type": "Quadrupole",
+    "_id": {
+      "$oid": "936715846aa290fef7bb8ac0"
     }
   }
 ]

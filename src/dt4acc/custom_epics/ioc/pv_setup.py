@@ -36,15 +36,15 @@ def initialize_magnet_pvs(builder, magnet):
     magnet_name = magnet["name"]
     # Create an element representing the magnet
     # Create PVs and link to update logic
-    val = update_manager.peek_engine(
-        LatticeElementPropertyID(element_name=magnet_name, property="main_strength")
-    )
+    # val = update_manager.peek_engine(
+    #     LatticeElementPropertyID(element_name=magnet_name, property="main_strength")
+    # )
     builder.aOut(
         f"{magnet_name}:Cm:set",
-        initial_value=magnet["k"] or 0,
+        initial_value=0,
         on_update=lambda val: handle_device_update(magnet_name, "K", val),
     )
-    rdbk = builder.aIn(f"{magnet_name}:Cm:rdbk", initial_value=val)
+    rdbk = builder.aIn(f"{magnet_name}:Cm:rdbk", initial_value=0.0)
 
     async def handle_magnet_update(device_id: str, property_id: str, value: float):
         r = await handle_device_update(
@@ -108,11 +108,11 @@ def add_pc_pvs(builder, pc_name, prefix):
 
     # Create power converter setpoint and readback PVs
     # Todo: put it to power converters directly
-    vals = update_manager.device_value_from_peeking_engine(
-        DevicePropertyID(device_name=pc_name, property="set_current")
-    )
-    start_val = np.asarray(vals).mean()
-    rdbk = builder.aOut(f"{pc_name}:rdbk", initial_value=start_val, PREC=2)
+    # vals = update_manager.device_value_from_peeking_engine(
+    #     DevicePropertyID(device_name=pc_name, property="set_current")
+    # )
+    # start_val = np.asarray(vals).mean()
+    rdbk = builder.aOut(f"{pc_name}:rdbk", initial_value=0.0, PREC=2)
 
     async def handle_pc_update(device_id: str, property_id: str, value: float):
         logger.warning("%s:%s updating setpoint val=%s", device_id, property_id, value)
@@ -125,7 +125,7 @@ def add_pc_pvs(builder, pc_name, prefix):
 
     builder.aOut(
         f"{pc_name}:set",
-        initial_value=start_val,
+        initial_value=0.0,
         on_update=lambda val: handle_pc_update(pc_name, "set_current", val),
         PREC = 2,
     )
