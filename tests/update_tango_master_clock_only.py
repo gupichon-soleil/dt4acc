@@ -25,7 +25,7 @@ def update_master_clock_properties_only():
     print("=" * 65)
     
     # Get device name
-    master_clock_device_name = "SimpleTangoServer/test/master_clock_device"
+    master_clock_device_name = "R1/test/master_clock_device"
     print(f"📋 Device name: {master_clock_device_name}")
     
     try:

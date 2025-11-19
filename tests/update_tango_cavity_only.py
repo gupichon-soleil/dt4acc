@@ -32,7 +32,7 @@ def update_cavity_properties_only():
     print(f"✅ Testing with cavity: {test_cavity}")
     
     # Get device name from database
-    cavity_device_name = f"SimpleTangoServer/test/cavity_{test_cavity}"
+    cavity_device_name = f"R1/test/cavity_{test_cavity}"
     print(f"📋 Device name: {cavity_device_name}")
     
     try:

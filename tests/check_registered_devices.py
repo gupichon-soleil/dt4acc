@@ -23,9 +23,9 @@ def check_registered_devices():
         
         # Try different server/instance combinations
         server_instances = [
-            ("SimpleTangoServer", "test"),
-            ("SimpleTangoServer", "*"),
-            ("*", "test"),
+            ("R1", "MAG"),
+            ("R1", "*"),
+            ("*", "MAG"),
             ("*", "*"),
         ]
         

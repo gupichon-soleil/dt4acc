@@ -1,5 +1,5 @@
 SERVER_NAME = "tango_server/test"
-INSTANCE_NAME = "test"
+INSTANCE_NAME = "MAG"
 
 
 SERVER_CLASS = "PowerConverterServer"

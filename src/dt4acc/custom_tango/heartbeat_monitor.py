@@ -41,7 +41,7 @@ def wait_for_tango_server():
         try:
             from tango import Database
             db = Database()
-            db.get_device_info("SimpleTangoServer/test/twiss_orbit_twiss_device")
+            db.get_device_info("R1/MAG/twiss_orbit_twiss_device")
             print("✅ Tango server is available!")
             logger.info("✅ Tango server is available!")
             return True
@@ -123,8 +123,8 @@ def main():
         os.environ["server"] = "tango"
         
         # Set Tango server/instance names for view prefix (required for device names)
-        server_name = os.environ.get("TANGO_SERVER_NAME", "SimpleTangoServer")
-        instance_name = os.environ.get("TANGO_INSTANCE_NAME", "test")
+        server_name = os.environ.get("TANGO_SERVER_NAME", "R1")
+        instance_name = os.environ.get("TANGO_INSTANCE_NAME", "MAG")
         os.environ["TANGO_SERVER_NAME"] = server_name
         os.environ["TANGO_INSTANCE_NAME"] = instance_name
         print(f"🔧 Setting Tango server name: {server_name}/{instance_name}")

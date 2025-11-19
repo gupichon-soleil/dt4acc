@@ -24,7 +24,7 @@ def update_other_pvs_properties_only():
     print("=" * 65)
     
     # Use the correct device name that we know works
-    device_name = "SimpleTangoServer/test/other_pvs_device"
+    device_name = "R1/test/other_pvs_device"
     print(f"📋 Device name: {device_name}")
     
     try:

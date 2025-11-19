@@ -33,7 +33,7 @@ def update_power_converter_properties_only():
     print(f"✅ Testing with power converter: {test_power_converter}")
     
     # Get device name from database
-    pc_device_name = f"SimpleTangoServer/test/power_converter_{test_power_converter}"
+    pc_device_name = f"R1/test/power_converter_{test_power_converter}"
     print(f"📋 Device name: {pc_device_name}")
     
     try:

@@ -20,8 +20,8 @@ def test_small_changes():
     
     try:
         # Connect to devices
-        tune_device_name = "SimpleTangoServer/test/tune_device"
-        pc_device_name = "SimpleTangoServer/test/power_converter_Q3P2T6R"
+        tune_device_name = "R1/test/tune_device"
+        pc_device_name = "R1/test/power_converter_Q3P2T6R"
         
         print(f"\nConnecting to devices...")
         tune_device = DeviceProxy(tune_device_name)

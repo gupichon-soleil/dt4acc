@@ -18,7 +18,7 @@ class BeamPositionPVs:
         self._initialized = False
         self.bdata_cache = None
         self.counter = itertools.count()
-        self.device_name = "SimpleTangoServer/test/twiss_orbit_twiss_device"
+        self.device_name = "R1/test/twiss_orbit_twiss_device"
 
     def set_data_sync(self, data):
         """Set BPM data synchronously."""

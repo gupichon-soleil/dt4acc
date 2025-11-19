@@ -117,7 +117,7 @@ def initialize_power_converter_devices():
     return power_converter_devices
 
 
-def register_all_devices(server_name="SimpleTangoServer", instance_name="test"):
+def register_all_devices(server_name="R1", instance_name="MAG"):
     """
     Register all devices in the Tango database.
     
@@ -148,7 +148,12 @@ def register_all_devices(server_name="SimpleTangoServer", instance_name="test"):
         # Register power converter devices
         power_converter_devices = initialize_power_converter_devices()
         for i, device_info in enumerate(power_converter_devices):
-            device_name = f"power_converter_{device_info['name']}"
+
+            # Extract the pieces
+            full = device_info['name']
+            server_name, instance_name, device_name = full.split('/')
+
+
             db_device_info = DbDevInfo()
             db_device_info._class = device_info['class']
             db_device_info.server = f"{server_name}/{instance_name}"

@@ -146,7 +146,7 @@ def start_tango_server():
         try:
             print(" Registering Tango devices...")
             logger.info(" Registering Tango devices...")
-            register_all_devices("SimpleTangoServer", "test")
+            register_all_devices("R1", "MAG")
 
             print(" Tango server initialized and ready!")
             logger.info(" Tango server initialized and ready!")
@@ -156,7 +156,7 @@ def start_tango_server():
 
             # Get device classes and start the Tango server
             device_classes = get_all_device_classes()
-            run(device_classes, args=["SimpleTangoServer", "test"])
+            run(device_classes, args=["R1", "MAG"])
 
         except Exception as e:
             print(f"❌ Tango server worker thread failed: {e}")
@@ -188,7 +188,7 @@ def wait_for_tango_server_ready():
         try:
             from tango import Database
             db = Database()
-            db.get_device_info("SimpleTangoServer/test/twiss_orbit_twiss_device")
+            db.get_device_info("R1/test/twiss_orbit_twiss_device")
             print(" Tango server is ready and responding!")
             logger.info(" Tango server is ready and responding!")
             return True
@@ -210,9 +210,9 @@ def wait_for_devices_ready():
 
     # List of critical devices that heartbeat needs
     critical_devices = [
-        "SimpleTangoServer/test/power_converter_VS3P2T5R",
-        "SimpleTangoServer/test/twiss_orbit_device",
-        "SimpleTangoServer/test/bpm_device"
+        "R1/test/power_converter_VS3P2T5R",
+        "R1/test/twiss_orbit_device",
+        "R1/test/bpm_device"
     ]
 
     max_attempts = 50  # 60 seconds max wait
@@ -281,8 +281,8 @@ def main():
         os.environ["server"] = "tango"
 
         # Set Tango server/instance names for view prefix (required for device names)
-        server_name = "SimpleTangoServer"
-        instance_name = "test"
+        server_name = "R1"
+        instance_name = "MAG"
         os.environ["TANGO_SERVER_NAME"] = server_name
         os.environ["TANGO_INSTANCE_NAME"] = instance_name
         print(f"Setting Tango server name: {server_name}/{instance_name}")

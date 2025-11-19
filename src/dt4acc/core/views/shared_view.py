@@ -26,8 +26,8 @@ def get_view_instance():
         # Check for TANGO_SERVER_NAME and TANGO_INSTANCE_NAME env vars first
         # waheed ! only one changes need be adjusted wiht epics and env variables 
         # i have set the server name and instance name in the tango_server.py file please check it if not feasible you can change it and let me know
-        server_name = os.environ.get("TANGO_SERVER_NAME", "SimpleTangoServer")
-        instance_name = os.environ.get("TANGO_INSTANCE_NAME", "test")
+        server_name = os.environ.get("TANGO_SERVER_NAME", "R1")
+        instance_name = os.environ.get("TANGO_INSTANCE_NAME", "MAG")
         prefix = f"{server_name}/{instance_name}"
     elif server_type == "epics":
         from ...custom_epics.views.result_view import ResultView

@@ -115,7 +115,7 @@ class HeartbeatService:
         """Update BPM devices with default data."""
         try:
             db = Database()
-            devices = db.get_device_exported("SimpleTangoServer/test/*")
+            devices = db.get_device_exported("R1/test/*")
             bpm_devices = [d for d in devices if "bpm" in d]
             
             for device_name in bpm_devices:
@@ -137,7 +137,7 @@ class HeartbeatService:
         """Update Twiss/Orbit devices with default data."""
         try:
             db = Database()
-            devices = db.get_device_exported("SimpleTangoServer/test/*")
+            devices = db.get_device_exported("R1/test/*")
             twiss_orbit_devices = [d for d in devices if "twiss_orbit" in d]
             
             for device_name in twiss_orbit_devices:
@@ -196,7 +196,7 @@ class HeartbeatService:
             
             for pc_name in power_converters[:5]:  # Update first 5 power converters
                 try:
-                    device_name = f"SimpleTangoServer/test/power_converter_{pc_name}"
+                    device_name = f"R1/test/power_converter_{pc_name}"
                     device = DeviceProxy(device_name)
                     
                     # Set default current values (only writable attributes)

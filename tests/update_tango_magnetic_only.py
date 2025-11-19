@@ -43,7 +43,7 @@ def update_magnetic_properties_only():
     print(f"✅ Testing with quadrupole: {test_quadrupole['name']}")
     
     # Get device name from database
-    magnet_device_name = f"SimpleTangoServer/test/magnet_{test_quadrupole['name']}"
+    magnet_device_name = f"R1/test/magnet_{test_quadrupole['name']}"
     print(f"📋 Device name: {magnet_device_name}")
     
     try:

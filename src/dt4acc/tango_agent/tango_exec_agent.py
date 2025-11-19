@@ -13,7 +13,7 @@ Env:
 Run:
   python tango_exec_agent.py "list all devices and summarize"
   python tango_exec_agent.py "show devices with magnet_ in the name and explain"
-  python tango_exec_agent.py "set x=0.5 y=0.5 k=1.0 on SimpleTangoServer/test/magnet_Q3P2T6R, read them back, get status"
+  python tango_exec_agent.py "set x=0.5 y=0.5 k=1.0 on R1/test/magnet_Q3P2T6R, read them back, get status"
   python tango_exec_agent.py "run 'docker ps' and explain the output"
   python tango_exec_agent.py --interactive
 """
@@ -138,7 +138,7 @@ def tango_ping_device(device_name: str) -> str:
     
     Args:
         device_name (str): The full name of the Tango device to ping
-            Example: "SimpleTangoServer/test/magnet_HS1MD1"
+            Example: "R1/test/magnet_HS1MD1"
     
     Returns:
         str: JSON response with ping results
@@ -540,12 +540,12 @@ def tango_list_all_servers(input: str = "") -> str:
 
 
 @tool
-def tango_get_running_devices_categorized(server_pattern: str = "SimpleTangoServer/test/*") -> str:
+def tango_get_running_devices_categorized(server_pattern: str = "R1/test/*") -> str:
     """
     Get running devices with categorization by device type.
     
     Args:
-        server_pattern: Pattern to match devices (default: SimpleTangoServer/test/*)
+        server_pattern: Pattern to match devices (default: R1/test/*)
     
     Returns:
         JSON with categorized device counts and examples
@@ -619,7 +619,7 @@ def tango_register_server_with_device(input_str: str) -> str:
     
     Args:
         input_str: JSON string with "server_name", "instance", "device_name", "device_class"
-        Example: '{"server_name": "MyServer", "instance": "test", "device_name": "my_device", "device_class": "TestDevice"}'
+        Example: '{"server_name": "MyServer", "instance": "MAG", "device_name": "my_device", "device_class": "TestDevice"}'
     
     Returns:
         JSON result indicating success or error
@@ -683,7 +683,7 @@ def tango_set_magnet_property(input_str: str) -> str:
     
     Args:
         input_str: JSON string with "device_name", "property", "value"
-        Example: '{"device_name": "SimpleTangoServer/test/magnet_Q3P2T6R", "property": "x_position", "value": 0.5}'
+        Example: '{"device_name": "R1/test/magnet_Q3P2T6R", "property": "x_position", "value": 0.5}'
     
     Returns:
         JSON with success status and readback value
@@ -736,7 +736,7 @@ def tango_set_power_converter_current(input_str: str) -> str:
     
     Args:
         input_str: JSON string with "device_name" and "current_setpoint"
-        Example: '{"device_name": "SimpleTangoServer/test/power_converter_Q3P2T6R", "current_setpoint": 5.1}'
+        Example: '{"device_name": "R1/test/power_converter_Q3P2T6R", "current_setpoint": 5.1}'
     
     Returns:
         JSON with success status and readback value
@@ -855,7 +855,7 @@ def tango_set_multiple_magnet_properties(input_str: str) -> str:
     
     Args:
         input_str: JSON string with device_name and properties to set
-        Example: '{"device_name": "SimpleTangoServer/test/magnet_Q3P2T6R", "x_position": 0.5, "y_position": 0.5, "k_strength": 1.0}'
+        Example: '{"device_name": "R1/test/magnet_Q3P2T6R", "x_position": 0.5, "y_position": 0.5, "k_strength": 1.0}'
     
     Returns:
         JSON with all set values and their readbacks
@@ -914,7 +914,7 @@ def tango_get_device_attributes_with_values(device_name: str) -> str:
     Get complete attribute list with current values for a device.
     
     Args:
-        device_name: Full Tango device name (e.g., "SimpleTangoServer/test/magnet_HS1MD1")
+        device_name: Full Tango device name (e.g., "R1/test/magnet_HS1MD1")
     
     Returns:
         JSON with all attributes and their current values
@@ -1141,9 +1141,9 @@ def run_interactive_mode():
                 print("\nExample commands:")
                 print("• 'list all devices'")
                 print("• 'check system health'") 
-                print("• 'ping SimpleTangoServer/test/magnet_HS1MD1'")
-                print("• 'read x_position from SimpleTangoServer/test/magnet_Q3P2T6R'")
-                print("• 'set magnet properties x=0.5 y=0.5 k=1.0 on SimpleTangoServer/test/magnet_Q3P2T6R'\n")
+                print("• 'ping R1/test/magnet_HS1MD1'")
+                print("• 'read x_position from R1/test/magnet_Q3P2T6R'")
+                print("• 'set magnet properties x=0.5 y=0.5 k=1.0 on R1/test/magnet_Q3P2T6R'\n")
                 continue
             
             if not user_input:

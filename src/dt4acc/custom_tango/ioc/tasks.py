@@ -64,9 +64,9 @@ async def set_initial_power_converter_values():
         
         # Use correct Tango device naming format: server_name/instance_name/device_name
         device_patterns = [
-            f"SimpleTangoServer/test/power_converter_{element_id}",
-            f"SimpleTangoServer/test/PowerConverterDevice_{element_id}",
-            f"SimpleTangoServer/test/power_converter_device_{element_id}"
+            "R1-D100101CAB15/MAG/PSDD-01"
+            # f"R1/test/PowerConverterDevice_{element_id}",
+            # f"R1/test/power_converter_device_{element_id}"
         ]
         
         for device_name in device_patterns:
