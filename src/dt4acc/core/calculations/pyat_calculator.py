@@ -10,10 +10,9 @@ import numpy as np
 from ..interfaces.calculation_interface import TwissCalculator, OrbitCalculator
 from ..model.orbit import Orbit
 from ..model.twiss import TwissForPlane, TwissWithAggregatedKValues, MainValue
-
 from ...core.utils.logger import get_logger
-logger = get_logger()
 
+logger = get_logger()
 
 """
 @INFO:
@@ -21,6 +20,7 @@ Responsible for performing Twiss and Orbit calculations using PyAT.
 Takes the accelerator lattice (acc) as input.
 Returns processed Twiss and Orbit data wrapped in specific data classes.
 """
+
 
 def _construct_name_list(acc: at.Lattice) -> Sequence[str]:
     """
@@ -47,10 +47,9 @@ class PyAtTwissCalculator(TwissCalculator, metaclass=ABCMeta):
     """
 
     def __init__(self, acc):
-        self.acc = acc.ring
-        self.machine = acc.machine
+        self.acc = acc
+        # self.machine = acc.machine
         self.executor = ThreadPoolExecutor(max_workers=2)  # Limit to prevent over-utilization
-
 
     def calculate(self) -> TwissWithAggregatedKValues:
         """
@@ -71,7 +70,7 @@ class PyAtTwissCalculator(TwissCalculator, metaclass=ABCMeta):
             'dispersion': np.array([0.013117, -0.031177, 0, 0])
         }
         try:
-            if self.machine.closed:  # this means it is a ring
+            if True:  # self.machine.closed:  # this means it is a ring
                 _, summary, twiss = self.acc.get_optics(at.All)
             else:
                 _, summary, twiss = self.acc.get_optics(at.All, twiss_in=twiss_in)  # for transfer line
@@ -79,14 +78,16 @@ class PyAtTwissCalculator(TwissCalculator, metaclass=ABCMeta):
             main_values = self._extract_pv_values()
 
             return TwissWithAggregatedKValues(
-                x=TwissForPlane(alpha=twiss["alpha"][:, 0], beta=twiss["beta"][:, 0], nu=twiss["mu"][:, 0], tune= summary["tune"][0]),
-                y=TwissForPlane(alpha=twiss["alpha"][:, 1], beta=twiss["beta"][:, 1], nu=twiss["mu"][:, 1], tune= summary["tune"][1]),
+                x=TwissForPlane(alpha=twiss["alpha"][:, 0], beta=twiss["beta"][:, 0], nu=twiss["mu"][:, 0],
+                                tune=summary["tune"][0]),
+                y=TwissForPlane(alpha=twiss["alpha"][:, 1], beta=twiss["beta"][:, 1], nu=twiss["mu"][:, 1],
+                                tune=summary["tune"][1]),
                 names=_construct_name_list(self.acc),
                 main_values=main_values
             )
         except Exception as e:
             logger.error(f"Error during Twiss calculation: {e}")
-            raise RuntimeError("Failed to perform Twiss calculation.") from e
+            # raise RuntimeError("Failed to perform Twiss calculation.") from e
 
     def _extract_pv_values(self) -> Sequence[MainValue]:
         """

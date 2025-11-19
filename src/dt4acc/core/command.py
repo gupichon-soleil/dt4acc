@@ -71,7 +71,12 @@ class UpdateManager:
 
         Todo:
             resolve layring violation
+
+            Either it should not be called here:
+            lm and ts should provide the value
         """
+        # lm = self.liaison_manager.forward(lat_elem_prop)
+
         proxy = self.acc_mgr.accelerator.proxy_factory.get(lat_elem_prop.element_name)
         val = proxy.peek(property_id=lat_elem_prop.property)
         return val

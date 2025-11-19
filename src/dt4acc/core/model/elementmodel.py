@@ -8,8 +8,8 @@ class MagnetElementSetup:
     name: str
     #: power converter it is connected to
     pc: str
-    magnetic_strength: float
-    hw2phys: Optional[float] = None
+    backward_curve: float
+    forward_curve: Optional[float] = None
     k: Optional[float] = None
 
 

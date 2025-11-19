@@ -11,10 +11,11 @@ from bact_twin_architecture.interfaces.state_conversion import StateConversion
 from bact_twin_architecture.interfaces.translator_service import TranslatorServiceBase
 from bact_twin_architecture.utils.unit_conversion import (
     LinearUnitConversion,
-    EnergyIndependentLinearUnitConversion,
+    EnergyIndependentLinearUnitConversion, EnergyIndependentCurveUnitConversion,
 )
-from bact_twin_architecture.bl.bessyii_yellow_pages import YellowPages, bessyii_yellow_pages
+from bact_twin_architecture.bl.bessyii_yellow_pages import YellowPages, bessyii_yellow_pages, maxiv_yellow_pages
 
+from dt4acc.core.model.conversion_info import Magnet, CurveBasedConversionInfo
 from ..data.querries import get_magnets
 from ..data.constants import ring_parameters, cavity_names
 from ...core.model.elementmodel import MagnetElementSetup
@@ -86,7 +87,7 @@ def remove_id(d: Dict) -> Dict:
 
 
 def magnet_infos_from_db() -> Sequence[MagnetElementSetup]:
-    return [MagnetElementSetup(**remove_id(info)) for info in get_magnets()]
+    return [Magnet(**remove_id(info)) for info in get_magnets()]
 
 
 def element_method(element_name: str, yp: YellowPages):
@@ -118,16 +119,34 @@ def construct_energy_independent_linear_conversion(
     )
 
 
-def build_managers(
-    yp: YellowPages = bessyii_yellow_pages(),
-) -> (LiaisonManagerBase, TranslatorServiceBase):
+def construct_energy_independent_curve_conversion(
+    *,
+        fwd: CurveBasedConversionInfo,
+        bwd: CurveBasedConversionInfo,
+) -> EnergyIndependentCurveUnitConversion:
+
+    try:
+        fwd["curve"]
+    except TypeError:
+        raise AssertionError("Forward curve points missing for curve based conversion")
+
+    return EnergyIndependentCurveUnitConversion(
+        fwd_points=fwd["curve"],
+        bwd_points=bwd["curve"],
+        brho=ring_parameters.brho
+    )
+
+
+
+
+def build_managers() -> (LiaisonManagerBase, TranslatorServiceBase):
     """A first poor mans implementation of liasion manager and Translation service for BessyII
 
     Todo:
         Which info is already in database and better obtained from database?
     """
     infos = magnet_infos_from_db()
-
+    yp = maxiv_yellow_pages(infos)
     magnet_types = set([info.type for info in infos])
     # Make sure that names are unique ... everything down the list depends on it
     magnet_names = set([info.name for info in infos])
@@ -188,19 +207,19 @@ def build_managers(
             if pc_name not in steerer_pc_names
         }
     )
-    inverse_lut.update(
-        {
-            DevicePropertyID(device_name=pc_name, property="set_current"): tuple(
-                [
-                    LatticeElementPropertyID(element_name=magnet_name, property="H")
-                    for magnet_name in magnet_names
-                    if magnet_name in yp.sextupole_names()
-                ]
-            )
-            for pc_name, magnet_names in power_converter_feeds.items()
-            if pc_name not in steerer_pc_names
-        }
-    )
+    # inverse_lut.update(
+    #     {
+    #         DevicePropertyID(device_name=pc_name, property="set_current"): tuple(
+    #             [
+    #                 LatticeElementPropertyID(element_name=magnet_name, property="H")
+    #                 for magnet_name in magnet_names
+    #                 if magnet_name in yp.sextupole_names()
+    #             ]
+    #         )
+    #         for pc_name, magnet_names in power_converter_feeds.items()
+    #         if pc_name not in steerer_pc_names
+    #     }
+    # )
 
     inverse_lut.update(
         {
@@ -272,7 +291,8 @@ def build_managers(
             DevicePropertyID(device_name=info.pc, property="set_current"),
         ):
         # todo: check for the correct conversion
-        construct_energy_independent_linear_conversion(slope=info.magnetic_strength)
+        # check if the curve is the correct one
+        construct_energy_independent_curve_conversion(fwd=info.forward_curve, bwd=info.backward_curve)
         for info in infos
     }
     # add look up for value using main strength for quadrupoles and sextupoles
@@ -286,7 +306,7 @@ def build_managers(
                 DevicePropertyID(device_name=info.pc, property="set_current"),
             ):
             # todo: check for the correct conversion
-            construct_energy_independent_linear_conversion(slope=info.magnetic_strength)
+            construct_energy_independent_curve_conversion(fwd=info.forward_curve, bwd=info.backward_curve)
             for info in infos
             if info.type in ["Sextupole", "Quadrupole"]
         }

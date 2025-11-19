@@ -187,26 +187,26 @@ def initialize_master_clock_pvs(builder):
         Foresee dedicated variables for allowing only a difference shift
         Provide the frequency the code starts with
     """
-    vals = update_manager.device_value_from_peeking_engine(
-        DevicePropertyID(device_name="master_clock", property="reference_frequency")
-    )
-    start_val = np.asarray(vals).mean()
+    # vals = update_manager.device_value_from_peeking_engine(
+    #     DevicePropertyID(device_name="master_clock", property="reference_frequency")
+    # )
+    # start_val = np.asarray(vals).mean()
     builder.aOut(
         f"{special_pvs['master_clock']}:freq",
-        initial_value=start_val,
+        initial_value=9.9930819333333045E+7,
         always_update=True,
         EGU="kHz",
-        PREC=3,
-        on_update=lambda val: handle_device_update(
-            device_id="master_clock", property_id="reference_frequency", value=val
-        ),
+        PREC=3
+        # on_update=lambda val: handle_device_update(
+        #     device_id="master_clock", property_id="reference_frequency", value=val
+        # ),
     )
-    builder.aIn("lattice_info:ref_freq", initial_value=start_val, EGU="kHz", PREC=1)
+    builder.aIn("lattice_info:ref_freq", initial_value=9.9930819333333045E+7, EGU="kHz", PREC=1)
     builder.longIn(
-        "lattice_info:ref_freq:khz:up", initial_value=int(start_val), EGU="kHz"
+        "lattice_info:ref_freq:khz:up", initial_value=int(9.9930819333333045E+7), EGU="kHz"
     )
-    frac = (start_val % 1) * 1e6
-    builder.longIn("lattice_info:ref_freq:khz:frac", initial_value=int(frac), EGU="mHz")
+    # frac = (start_val % 1) * 1e6
+    builder.longIn("lattice_info:ref_freq:khz:frac", initial_value=int(9.9930819333333045E+7), EGU="mHz")
 
 
 def initialize_other_pvs(builder, prefix):
@@ -255,8 +255,8 @@ def initialize_cavity_pvs(builder):
     """
 
     for cavity_name in cavity_names:
-        vals = update_manager.device_value_from_peeking_engine(
-            DevicePropertyID(device_name=cavity_name, property="frequency")
-        )
-        start_val = np.asarray(vals).mean()
-        builder.aOut(f"{cavity_name}:freq", initial_value=start_val, EGU="kHz", PREC=3)
+        # vals = update_manager.device_value_from_peeking_engine(
+        #     DevicePropertyID(device_name=cavity_name, property="frequency")
+        # )
+        # start_val = np.asarray(vals).mean()
+        builder.aOut(f"{cavity_name}:freq", initial_value=9.9930819333333045E+7, EGU="kHz", PREC=3)

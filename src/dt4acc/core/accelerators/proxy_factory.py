@@ -79,6 +79,8 @@ class PyATProxyFactory(ProxyFactoryInterface):
         Raises:
             ValueError: If the element ID cannot be processed.
         """
+        # todo: not needed anymore? its only for bessy correctors addrresed in Liason manager and translation service
+        # This code was required when liasion manager and translation service were not available
         if element_id.startswith("H") or element_id.startswith("V"):
             return element_id[1:]
 
