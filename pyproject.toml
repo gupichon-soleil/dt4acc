@@ -37,7 +37,9 @@ lat2db="*"
 
 bact_device_models="*"
 pandas="*"
-bact-twin-architecture="*"
+# curve points
+bact-twin-architecture=">=0.1.0"
+
 # jsons="*"
 # fastapi="*"
 # pydantic="*"

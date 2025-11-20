@@ -1,4 +1,4 @@
-from typing import Dict, Sequence, Mapping
+from typing import Dict, Sequence, Mapping, Union
 import logging
 
 from bact_twin_architecture.data_model.identifiers import (
@@ -9,11 +9,20 @@ from bact_twin_architecture.data_model.identifiers import (
 from bact_twin_architecture.interfaces.liaison_manager import LiaisonManagerBase
 from bact_twin_architecture.interfaces.state_conversion import StateConversion
 from bact_twin_architecture.interfaces.translator_service import TranslatorServiceBase
+from bact_twin_architecture.utils.state_conversion import (
+    ConversionManyToOne,
+    ConversionManyToOneProxy,
+)
 from bact_twin_architecture.utils.unit_conversion import (
     LinearUnitConversion,
-    EnergyIndependentLinearUnitConversion, EnergyIndependentCurveUnitConversion,
+    EnergyIndependentLinearUnitConversion,
+    EnergyIndependentCurveUnitConversion,
 )
-from bact_twin_architecture.bl.bessyii_yellow_pages import YellowPages, bessyii_yellow_pages, maxiv_yellow_pages
+from bact_twin_architecture.bl.bessyii_yellow_pages import (
+    YellowPages,
+    bessyii_yellow_pages,
+    maxiv_yellow_pages,
+)
 
 from dt4acc.core.model.conversion_info import Magnet, CurveBasedConversionInfo
 from ..data.querries import get_magnets
@@ -104,7 +113,10 @@ def element_method(element_name: str, yp: YellowPages):
 
 
 def extract_host_element_name(element_name: str, yp: YellowPages) -> str:
-    if element_name in yp.vertical_steerer_names() or element_name in yp.horizontal_steerer_names():
+    if (
+        element_name in yp.vertical_steerer_names()
+        or element_name in yp.horizontal_steerer_names()
+    ):
         return element_name
     return element_name
 
@@ -121,8 +133,8 @@ def construct_energy_independent_linear_conversion(
 
 def construct_energy_independent_curve_conversion(
     *,
-        fwd: CurveBasedConversionInfo,
-        bwd: CurveBasedConversionInfo,
+    fwd: CurveBasedConversionInfo,
+    bwd: CurveBasedConversionInfo,
 ) -> EnergyIndependentCurveUnitConversion:
 
     try:
@@ -131,12 +143,75 @@ def construct_energy_independent_curve_conversion(
         raise AssertionError("Forward curve points missing for curve based conversion")
 
     return EnergyIndependentCurveUnitConversion(
-        fwd_points=fwd["curve"],
-        bwd_points=bwd["curve"],
-        brho=ring_parameters.brho
+        fwd_points=fwd["curve"], bwd_points=bwd["curve"], brho=ring_parameters.brho
     )
 
 
+def construct_energy_independent_many_to_one_conversion_curve(
+    *,
+    fwd: Dict[str, CurveBasedConversionInfo],
+    bwd: Dict[str, CurveBasedConversionInfo],
+    forward_positive_list: Union[Sequence[str], None],
+) -> ConversionManyToOne:
+    """
+
+    Todo:
+        This shows that the approach for not combining forward and backward
+        can be advantages.
+        Not every forward conversion has necessarily a backward conversion.
+         Thanks to Yoshi for pointing this out
+    """
+    keys = list(set(list(fwd) + list(bwd)))
+    # Todo:
+    # revisit if forward and backward should not be separate transforms
+    # Need to add implementations of specialised liaison and translation
+    # managers that simplify implementing standard cases
+    #
+    # A forward and backward are now demanded for each key: Now it has to be handled
+    # all down the stack if this conversion exists or not.
+    # So one only notices that one direction does not exist when the object is
+    # evaluated instead when one probes the translation service
+    uc = {
+        key: construct_energy_independent_curve_conversion(
+            fwd=fwd.get(key, None), bwd=bwd.get(key, None)
+        )
+        for key in keys
+    }
+    # Todo:
+    # revisit if good choice: defaults to all if decleaed as None
+    # but also for an emty list ...
+    forward_positive_list = forward_positive_list or list(uc)
+
+    return ConversionManyToOne(
+        unit_conversions=uc, forward_positive_list=forward_positive_list
+    )
+
+
+def construct_energy_independent_many_to_one_conversion_curve_and_proxies(
+    fwd: Dict[str, CurveBasedConversionInfo],
+    bwd: Dict[str, CurveBasedConversionInfo],
+    main_multipole_name: str,
+    forward_positive_list: Union[Sequence[str], None],
+) -> Dict[str, ConversionManyToOneProxy]:
+    """
+    Todo:
+        rename main_multipole_name
+
+    Alternatives: identifier? Have a look to the discussion
+    at :cls:`ConversionManyToOneProxy`
+    """
+    uc = construct_energy_independent_many_to_one_conversion_curve(
+        fwd=fwd, bwd=bwd, forward_positive_list=forward_positive_list
+    )
+    d = {
+        key: ConversionManyToOneProxy(proxy_to=uc, identifier=main_multipole_name)
+        for key in uc.forward_positive_list
+    }
+    return d
+
+
+def magnet_type_to_multipole_name(type_name: str) -> str:
+    return dict(Quadrupole="normal_quadrupole", Sextupole="normal_sextupole")[type_name]
 
 
 def build_managers() -> (LiaisonManagerBase, TranslatorServiceBase):
@@ -187,7 +262,7 @@ def build_managers() -> (LiaisonManagerBase, TranslatorServiceBase):
     for key in inverse_lut:
         corr_pc = key.device_name
         magnet_names = power_converter_feeds[corr_pc]
-        #TODO:  temporary as all pc names are similar for correctors if we remove the ring and server parameters
+        # TODO:  temporary as all pc names are similar for correctors if we remove the ring and server parameters
         # if len(magnet_names) != 1:
         #     raise AssertionError(
         #         f"Found {magnet_names} magnets on assumed corrector power supply {corr_pc}"
@@ -282,6 +357,8 @@ def build_managers() -> (LiaisonManagerBase, TranslatorServiceBase):
     forward_lut = None
     lm = LiaisonManager(forward_lut=forward_lut, inverse_lut=inverse_lut)
 
+    # todo: this would be the strategy for "single function" magnets as dipoles
+    # or sextupoles
     # start to build it for the magnets ... power converter feed
     translator_lut = {
         ConversionID(
@@ -293,25 +370,70 @@ def build_managers() -> (LiaisonManagerBase, TranslatorServiceBase):
         ):
         # todo: check for the correct conversion
         # check if the curve is the correct one
-        construct_energy_independent_curve_conversion(fwd=info.forward_curve, bwd=info.backward_curve)
+        construct_energy_independent_curve_conversion(
+            fwd=info.forward_curve, bwd=info.backward_curve
+        )
         for info in infos
     }
     # add look up for value using main strength for quadrupoles and sextupoles
-    translator_lut.update(
-        {
-            ConversionID(
+    # translator_lut.update(
+    #    {
+    #        ConversionID(
+    #            LatticeElementPropertyID(
+    #                element_name=extract_host_element_name(info.name, yp=yp),
+    #                property="main_strength",
+    #            ),
+    #            DevicePropertyID(device_name=info.pc, property="set_current"),
+    #        ):
+    #        # todo: check for the correct conversion
+    #        construct_energy_independent_curve_conversion(
+    #            fwd=info.forward_curve, bwd=info.backward_curve
+    #        )
+    #        for info in infos
+    #        if info.type in ["Sextupole", "Quadrupole"]
+    #    }
+    # )
+
+    # todo: this would be the strategy for "combined functions" magnets
+    # that are connected to a single power converter
+    # **NB** here I select it based if it is tagged as a quadrupole
+    # or sextupole.
+    # This tagging has to be improved
+    #
+    # I just do it now as demonstrator how it could be done for a
+    # machine as e.g. MAX IV
+    #
+    # This example is not yet finished as it has only data for the main magnet
+    # I did not yet identify the data for the different mutltipoles
+    # These should then be contained in the data
+    _tl_lut = dict()
+    for info in infos:
+        if info.type in ["Sextupole", "Quadrupole"]:
+            multipole_name = magnet_type_to_multipole_name(info.type)
+            proxies = (
+                construct_energy_independent_many_to_one_conversion_curve_and_proxies(
+                    fwd={multipole_name: info.forward_curve},
+                    bwd={multipole_name: info.backward_curve},
+                    forward_positive_list=[multipole_name],
+                    main_multipole_name=multipole_name,
+                )
+            )
+            # Currently I am only having data for one multipole ...
+            # I could register it for each multipole
+            # I would then create a different proxy for each of them
+            t_proxy = proxies[multipole_name]
+            cid = ConversionID(
                 LatticeElementPropertyID(
                     element_name=extract_host_element_name(info.name, yp=yp),
+                    # property="main_multipoles",
                     property="main_strength",
                 ),
                 DevicePropertyID(device_name=info.pc, property="set_current"),
-            ):
-            # todo: check for the correct conversion
-            construct_energy_independent_curve_conversion(fwd=info.forward_curve, bwd=info.backward_curve)
-            for info in infos
-            if info.type in ["Sextupole", "Quadrupole"]
-        }
-    )
+            )
+            _tl_lut.update({cid: t_proxy})
+
+    # Now let's overwrite the standard way how it is done
+    translator_lut.update(_tl_lut)
 
     axis_updates = dict()
     # start to build it for quadrupoles and sextupoles axes
