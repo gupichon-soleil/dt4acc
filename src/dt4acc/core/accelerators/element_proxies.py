@@ -1,3 +1,4 @@
+import logging
 from typing import Tuple
 
 import numpy as np
@@ -5,6 +6,8 @@ from at import shift_elem
 
 from ..bl.event import Event
 from ..interfaces.element_interface import ElementInterface
+
+logger = logging.getLogger("dt4acc")
 
 
 def estimate_shift(element, eps=1e-8):
@@ -60,6 +63,19 @@ def guess_multipole_main_strength_index(element, property_id: str):
     idx = mul.argmax()
     return idx
 
+def _check_value(value):
+    # Todo: make this value validator a user supplieably function or object
+    if isinstance(value, (float)):
+        assert np.isfinite(value), "Value must be finite"
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            if not np.isfinite(item):
+                txt = f"Value for {key} must be finite"
+                logger.error(txt)
+                raise AssertionError(txt)
+    else:
+        raise AssertionError(f"Did not expect {value} with type {type(value)}")
+
 
 class ElementProxy(ElementInterface):
     """
@@ -87,6 +103,19 @@ class ElementProxy(ElementInterface):
         Set the roll of the element
         """
         self._obj.set_tilt(roll)
+
+    def update_multipoles(self, *, multipoles):
+        # expect to handle only a single element
+        mul, = self._obj
+        bn, an  = mul.PolynomB.copy(), mul.PolynomA.copy()
+
+        for name, val in multipoles.items():
+            if name == "normal_quadrupole":
+                bn[1] = float(val)
+            else:
+                raise AssertionError(f"not prepared to handle multipole {name}")
+        mul.PolynomB[:] = bn
+        mul.PolynomA[:] = an
 
     async def update_shift(self, *, dx=None, dy=None):
         """
@@ -131,7 +160,7 @@ class ElementProxy(ElementInterface):
               the inverse way
         """
         if value is not None:
-            assert np.isfinite(value), "Value must be finite"
+            _check_value(value)
 
         (element,) = self._obj
         method_name = f"set_{property_id}"
@@ -152,21 +181,13 @@ class ElementProxy(ElementInterface):
                 element.update(H=value)
             elif "Quadrupole" in element_type:
                 element.update(K=value)
-            elif "Multipole" in element_type:
-                # todo review how to handle multipoles with several components
-                idx = guess_multipole_main_strength_index(element, property_id)
-                if idx == 1:
-                    element.update(K=value)
-                elif idx == 2:
-                    element.update(H=value)
-                else:
-                    raise NotImplementedError(
-                        f"setting main strength for multipole index {idx} not yet implemented"
-                    )
             else:
                 raise NotImplementedError(
                     f"Don't know how to set main strength for element {element_type}"
                 )
+        elif method_name == "set_main_multipoles":
+            self.update_multipoles(multipoles=value)
+
         elif method_name == "set_freq":
             element.update(Frequency=value * 1000)
         elif method_name in ["set_rdbk", "set_K"]:
@@ -179,8 +200,13 @@ class ElementProxy(ElementInterface):
             # should be ok for AT
             element.update(Frequency=value)
             # raise AssertionError("Cavity control not yet declared as functional, have a look to the line below")
+
         else:
-            method = getattr(element, method_name)
+            try:
+                method = getattr(element, method_name)
+            except AttributeError as ae:
+                logger.error(f"element {element.__class__} does not have method  {method_name}")
+                raise ae
             await method(value)
 
         await self.on_update_finished.trigger(None)
@@ -228,7 +254,7 @@ class ElementProxy(ElementInterface):
         return element.KickAngle[idx]
 
     def peek(self, property_id: str) -> float:
-        if property_id in ["K", "H", "main_strength"]:
+        if property_id in ["K", "H", "main_strength", "main_multipoles"]:
             return self.peek_main_strength(property_id)
         elif property_id in ["x_kick", "y_kick"]:
             return self.peek_kick(property_id)

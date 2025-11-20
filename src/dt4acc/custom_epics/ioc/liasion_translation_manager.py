@@ -268,13 +268,15 @@ def build_managers() -> (LiaisonManagerBase, TranslatorServiceBase):
         #         f"Found {magnet_names} magnets on assumed corrector power supply {corr_pc}"
         #     )
 
-    # quadrupoles and sextupoles
+    # quadrupoles and sextupoles ...
+    # here one would now need to distinquish between the combined function magnets
+    # and the normal ones
     steerer_pc_names = [key.device_name for key in inverse_lut]
     inverse_lut.update(
         {
             DevicePropertyID(device_name=pc_name, property="set_current"): tuple(
                 [
-                    LatticeElementPropertyID(element_name=magnet_name, property="K")
+                    LatticeElementPropertyID(element_name=magnet_name, property="main_multipoles")
                     for magnet_name in magnet_names
                     if magnet_name in yp.quadrupole_names()
                 ]
@@ -283,13 +285,15 @@ def build_managers() -> (LiaisonManagerBase, TranslatorServiceBase):
             if pc_name not in steerer_pc_names
         }
     )
+    # for normal ones ... currenlty no data using max-iv r1
     # inverse_lut.update(
     #     {
     #         DevicePropertyID(device_name=pc_name, property="set_current"): tuple(
     #             [
-    #                 LatticeElementPropertyID(element_name=magnet_name, property="H")
+    #                 LatticeElementPropertyID(
+    #                     element_name=magnet_name, property="main_strength"
+    #                 )
     #                 for magnet_name in magnet_names
-    #                 if magnet_name in yp.sextupole_names()
     #             ]
     #         )
     #         for pc_name, magnet_names in power_converter_feeds.items()
@@ -297,28 +301,13 @@ def build_managers() -> (LiaisonManagerBase, TranslatorServiceBase):
     #     }
     # )
 
-    inverse_lut.update(
-        {
-            DevicePropertyID(device_name=pc_name, property="set_current"): tuple(
-                [
-                    LatticeElementPropertyID(
-                        element_name=magnet_name, property="main_strength"
-                    )
-                    for magnet_name in magnet_names
-                ]
-            )
-            for pc_name, magnet_names in power_converter_feeds.items()
-            if pc_name not in steerer_pc_names
-        }
-    )
-
     # Add lut for quadrupoles and sextupole
     # Furthermore to feed through the K value ...
     # Todo:
     #     is that appropriate ?
     #     Should one rather use a handler for lattice elements
     quad_updates = dict()
-    for axis_name in "x", "y", "K":
+    for axis_name in "x", "y":
         quad_updates.update(
             {
                 DevicePropertyID(device_name=info.name, property=axis_name): (
@@ -375,24 +364,6 @@ def build_managers() -> (LiaisonManagerBase, TranslatorServiceBase):
         )
         for info in infos
     }
-    # add look up for value using main strength for quadrupoles and sextupoles
-    # translator_lut.update(
-    #    {
-    #        ConversionID(
-    #            LatticeElementPropertyID(
-    #                element_name=extract_host_element_name(info.name, yp=yp),
-    #                property="main_strength",
-    #            ),
-    #            DevicePropertyID(device_name=info.pc, property="set_current"),
-    #        ):
-    #        # todo: check for the correct conversion
-    #        construct_energy_independent_curve_conversion(
-    #            fwd=info.forward_curve, bwd=info.backward_curve
-    #        )
-    #        for info in infos
-    #        if info.type in ["Sextupole", "Quadrupole"]
-    #    }
-    # )
 
     # todo: this would be the strategy for "combined functions" magnets
     # that are connected to a single power converter
@@ -425,8 +396,8 @@ def build_managers() -> (LiaisonManagerBase, TranslatorServiceBase):
             cid = ConversionID(
                 LatticeElementPropertyID(
                     element_name=extract_host_element_name(info.name, yp=yp),
-                    # property="main_multipoles",
-                    property="main_strength",
+                    property="main_multipoles",
+                    # property="main_strength",
                 ),
                 DevicePropertyID(device_name=info.pc, property="set_current"),
             )
