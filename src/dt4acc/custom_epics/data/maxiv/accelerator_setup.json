@@ -193,7 +193,7 @@
       ]
     },
     "name": "hcm26",
-    "pc": "R1-D110210CAB01/MAG/PSIB-01",
+    "pc": "PSIB-01",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -394,7 +394,7 @@
       ]
     },
     "name": "hcm81",
-    "pc": "R1-D110210CAB01/MAG/PSIB-05",
+    "pc": "PSIB-05",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -595,7 +595,7 @@
       ]
     },
     "name": "hcm126",
-    "pc": "R1-D110210CAB01/MAG/PSIB-02",
+    "pc": "PSIB-02",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -796,7 +796,7 @@
       ]
     },
     "name": "hcm167",
-    "pc": "R1-D110210CAB01/MAG/PSIB-07",
+    "pc": "PSIB-07",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -997,7 +997,7 @@
       ]
     },
     "name": "hcm222",
-    "pc": "R1-D110210CAB01/MAG/PSIB-11",
+    "pc": "PSIB-11",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -1198,7 +1198,7 @@
       ]
     },
     "name": "hcm267",
-    "pc": "R1-D110210CAB01/MAG/PSIB-08",
+    "pc": "PSIB-08",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -1399,7 +1399,7 @@
       ]
     },
     "name": "hcm313",
-    "pc": "R1-D110310CAB01/MAG/PSIB-01",
+    "pc": "PSIB-01",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -1600,7 +1600,7 @@
       ]
     },
     "name": "hcm368",
-    "pc": "R1-D110310CAB01/MAG/PSIB-05",
+    "pc": "PSIB-05",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -1801,7 +1801,7 @@
       ]
     },
     "name": "hcm413",
-    "pc": "R1-D110310CAB01/MAG/PSIB-02",
+    "pc": "PSIB-02",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -2002,7 +2002,7 @@
       ]
     },
     "name": "hcm454",
-    "pc": "R1-D110310CAB01/MAG/PSIB-07",
+    "pc": "PSIB-07",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -2203,7 +2203,7 @@
       ]
     },
     "name": "hcm509",
-    "pc": "R1-D110310CAB01/MAG/PSIB-11",
+    "pc": "PSIB-11",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -2404,7 +2404,7 @@
       ]
     },
     "name": "hcm554",
-    "pc": "R1-D110310CAB01/MAG/PSIB-08",
+    "pc": "PSIB-08",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -2605,7 +2605,7 @@
       ]
     },
     "name": "hcm597",
-    "pc": "R1-D110610CAB01/MAG/PSIB-01",
+    "pc": "PSIB-01",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -2806,7 +2806,7 @@
       ]
     },
     "name": "hcm652",
-    "pc": "R1-D110610CAB01/MAG/PSIB-05",
+    "pc": "PSIB-05",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -3007,7 +3007,7 @@
       ]
     },
     "name": "hcm697",
-    "pc": "R1-D110610CAB01/MAG/PSIB-02",
+    "pc": "PSIB-02",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -3208,7 +3208,7 @@
       ]
     },
     "name": "hcm738",
-    "pc": "R1-D110610CAB01/MAG/PSIB-07",
+    "pc": "PSIB-07",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -3409,7 +3409,7 @@
       ]
     },
     "name": "hcm793",
-    "pc": "R1-D110610CAB01/MAG/PSIB-11",
+    "pc": "PSIB-11",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -3610,7 +3610,7 @@
       ]
     },
     "name": "hcm838",
-    "pc": "R1-D110610CAB01/MAG/PSIB-08",
+    "pc": "PSIB-08",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -3811,7 +3811,7 @@
       ]
     },
     "name": "hcm879",
-    "pc": "R1-D110710CAB01/MAG/PSIB-01",
+    "pc": "PSIB-01",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -4012,7 +4012,7 @@
       ]
     },
     "name": "hcm934",
-    "pc": "R1-D110710CAB01/MAG/PSIB-05",
+    "pc": "PSIB-05",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -4213,7 +4213,7 @@
       ]
     },
     "name": "hcm979",
-    "pc": "R1-D110710CAB01/MAG/PSIB-02",
+    "pc": "PSIB-02",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -4414,7 +4414,7 @@
       ]
     },
     "name": "hcm1023",
-    "pc": "R1-D110710CAB01/MAG/PSIB-07",
+    "pc": "PSIB-07",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -4615,7 +4615,7 @@
       ]
     },
     "name": "hcm1078",
-    "pc": "R1-D110710CAB01/MAG/PSIB-11",
+    "pc": "PSIB-11",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -4816,7 +4816,7 @@
       ]
     },
     "name": "hcm1123",
-    "pc": "R1-D110710CAB01/MAG/PSIB-08",
+    "pc": "PSIB-08",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -5017,7 +5017,7 @@
       ]
     },
     "name": "hcm1164",
-    "pc": "R1-D110910CAB01/MAG/PSIB-01",
+    "pc": "PSIB-01",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -5218,7 +5218,7 @@
       ]
     },
     "name": "hcm1219",
-    "pc": "R1-D110910CAB01/MAG/PSIB-05",
+    "pc": "PSIB-05",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -5419,7 +5419,7 @@
       ]
     },
     "name": "hcm1264",
-    "pc": "R1-D110910CAB01/MAG/PSIB-02",
+    "pc": "PSIB-02",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -5620,7 +5620,7 @@
       ]
     },
     "name": "hcm1308",
-    "pc": "R1-D110910CAB01/MAG/PSIB-07",
+    "pc": "PSIB-07",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -5821,7 +5821,7 @@
       ]
     },
     "name": "hcm1363",
-    "pc": "R1-D110910CAB01/MAG/PSIB-11",
+    "pc": "PSIB-11",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -6022,7 +6022,7 @@
       ]
     },
     "name": "hcm1408",
-    "pc": "R1-D110910CAB01/MAG/PSIB-08",
+    "pc": "PSIB-08",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -6223,7 +6223,7 @@
       ]
     },
     "name": "hcm1449",
-    "pc": "R1-D111210CAB01/MAG/PSIB-01",
+    "pc": "PSIB-01",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -6424,7 +6424,7 @@
       ]
     },
     "name": "hcm1504",
-    "pc": "R1-D111210CAB01/MAG/PSIB-05",
+    "pc": "PSIB-05",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -6625,7 +6625,7 @@
       ]
     },
     "name": "hcm1549",
-    "pc": "R1-D111210CAB01/MAG/PSIB-02",
+    "pc": "PSIB-02",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -6826,7 +6826,7 @@
       ]
     },
     "name": "hcm1593",
-    "pc": "R1-D111210CAB01/MAG/PSIB-07",
+    "pc": "PSIB-07",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -7027,7 +7027,7 @@
       ]
     },
     "name": "hcm1648",
-    "pc": "R1-D111210CAB01/MAG/PSIB-11",
+    "pc": "PSIB-11",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -7228,7 +7228,7 @@
       ]
     },
     "name": "hcm1693",
-    "pc": "R1-D111210CAB01/MAG/PSIB-08",
+    "pc": "PSIB-08",
     "subtype": "horizontal",
     "type": "Steerer",
     "_id": {
@@ -7429,7 +7429,7 @@
       ]
     },
     "name": "vcm27",
-    "pc": "R1-D110210CAB01/MAG/PSIB-03",
+    "pc": "PSIB-03",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -7630,7 +7630,7 @@
       ]
     },
     "name": "vcm75",
-    "pc": "R1-D110210CAB01/MAG/PSIB-06",
+    "pc": "PSIB-06",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -7831,7 +7831,7 @@
       ]
     },
     "name": "vcm125",
-    "pc": "R1-D110210CAB01/MAG/PSIB-04",
+    "pc": "PSIB-04",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -8032,7 +8032,7 @@
       ]
     },
     "name": "vcm168",
-    "pc": "R1-D110210CAB01/MAG/PSIB-09",
+    "pc": "PSIB-09",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -8233,7 +8233,7 @@
       ]
     },
     "name": "vcm216",
-    "pc": "R1-D110210CAB01/MAG/PSIB-12",
+    "pc": "PSIB-12",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -8434,7 +8434,7 @@
       ]
     },
     "name": "vcm266",
-    "pc": "R1-D110210CAB01/MAG/PSIB-10",
+    "pc": "PSIB-10",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -8635,7 +8635,7 @@
       ]
     },
     "name": "vcm314",
-    "pc": "R1-D110310CAB01/MAG/PSIB-03",
+    "pc": "PSIB-03",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -8836,7 +8836,7 @@
       ]
     },
     "name": "vcm362",
-    "pc": "R1-D110310CAB01/MAG/PSIB-06",
+    "pc": "PSIB-06",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -9037,7 +9037,7 @@
       ]
     },
     "name": "vcm412",
-    "pc": "R1-D110310CAB01/MAG/PSIB-04",
+    "pc": "PSIB-04",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -9238,7 +9238,7 @@
       ]
     },
     "name": "vcm455",
-    "pc": "R1-D110310CAB01/MAG/PSIB-09",
+    "pc": "PSIB-09",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -9439,7 +9439,7 @@
       ]
     },
     "name": "vcm503",
-    "pc": "R1-D110310CAB01/MAG/PSIB-12",
+    "pc": "PSIB-12",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -9640,7 +9640,7 @@
       ]
     },
     "name": "vcm553",
-    "pc": "R1-D110310CAB01/MAG/PSIB-10",
+    "pc": "PSIB-10",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -9841,7 +9841,7 @@
       ]
     },
     "name": "vcm598",
-    "pc": "R1-D110610CAB01/MAG/PSIB-03",
+    "pc": "PSIB-03",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -10042,7 +10042,7 @@
       ]
     },
     "name": "vcm646",
-    "pc": "R1-D110610CAB01/MAG/PSIB-06",
+    "pc": "PSIB-06",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -10243,7 +10243,7 @@
       ]
     },
     "name": "vcm696",
-    "pc": "R1-D110610CAB01/MAG/PSIB-04",
+    "pc": "PSIB-04",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -10444,7 +10444,7 @@
       ]
     },
     "name": "vcm739",
-    "pc": "R1-D110610CAB01/MAG/PSIB-09",
+    "pc": "PSIB-09",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -10645,7 +10645,7 @@
       ]
     },
     "name": "vcm787",
-    "pc": "R1-D110610CAB01/MAG/PSIB-12",
+    "pc": "PSIB-12",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -10846,7 +10846,7 @@
       ]
     },
     "name": "vcm837",
-    "pc": "R1-D110610CAB01/MAG/PSIB-10",
+    "pc": "PSIB-10",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -11047,7 +11047,7 @@
       ]
     },
     "name": "vcm880",
-    "pc": "R1-D110710CAB01/MAG/PSIB-03",
+    "pc": "PSIB-03",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -11248,7 +11248,7 @@
       ]
     },
     "name": "vcm928",
-    "pc": "R1-D110710CAB01/MAG/PSIB-06",
+    "pc": "PSIB-06",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -11449,7 +11449,7 @@
       ]
     },
     "name": "vcm978",
-    "pc": "R1-D110710CAB01/MAG/PSIB-04",
+    "pc": "PSIB-04",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -11650,7 +11650,7 @@
       ]
     },
     "name": "vcm1024",
-    "pc": "R1-D110710CAB01/MAG/PSIB-09",
+    "pc": "PSIB-09",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -11851,7 +11851,7 @@
       ]
     },
     "name": "vcm1072",
-    "pc": "R1-D110710CAB01/MAG/PSIB-12",
+    "pc": "PSIB-12",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -12052,7 +12052,7 @@
       ]
     },
     "name": "vcm1122",
-    "pc": "R1-D110710CAB01/MAG/PSIB-10",
+    "pc": "PSIB-10",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -12253,7 +12253,7 @@
       ]
     },
     "name": "vcm1165",
-    "pc": "R1-D110910CAB01/MAG/PSIB-03",
+    "pc": "PSIB-03",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -12454,7 +12454,7 @@
       ]
     },
     "name": "vcm1213",
-    "pc": "R1-D110910CAB01/MAG/PSIB-06",
+    "pc": "PSIB-06",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -12655,7 +12655,7 @@
       ]
     },
     "name": "vcm1263",
-    "pc": "R1-D110910CAB01/MAG/PSIB-04",
+    "pc": "PSIB-04",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -12856,7 +12856,7 @@
       ]
     },
     "name": "vcm1309",
-    "pc": "R1-D110910CAB01/MAG/PSIB-09",
+    "pc": "PSIB-09",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -13057,7 +13057,7 @@
       ]
     },
     "name": "vcm1357",
-    "pc": "R1-D110910CAB01/MAG/PSIB-12",
+    "pc": "PSIB-12",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -13258,7 +13258,7 @@
       ]
     },
     "name": "vcm1407",
-    "pc": "R1-D110910CAB01/MAG/PSIB-10",
+    "pc": "PSIB-10",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -13459,7 +13459,7 @@
       ]
     },
     "name": "vcm1450",
-    "pc": "R1-D111210CAB01/MAG/PSIB-03",
+    "pc": "PSIB-03",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -13660,7 +13660,7 @@
       ]
     },
     "name": "vcm1498",
-    "pc": "R1-D111210CAB01/MAG/PSIB-06",
+    "pc": "PSIB-06",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -13861,7 +13861,7 @@
       ]
     },
     "name": "vcm1548",
-    "pc": "R1-D111210CAB01/MAG/PSIB-04",
+    "pc": "PSIB-04",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -14062,7 +14062,7 @@
       ]
     },
     "name": "vcm1594",
-    "pc": "R1-D111210CAB01/MAG/PSIB-09",
+    "pc": "PSIB-09",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -14263,7 +14263,7 @@
       ]
     },
     "name": "vcm1642",
-    "pc": "R1-D111210CAB01/MAG/PSIB-12",
+    "pc": "PSIB-12",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -14464,7 +14464,7 @@
       ]
     },
     "name": "vcm1692",
-    "pc": "R1-D111210CAB01/MAG/PSIB-10",
+    "pc": "PSIB-10",
     "subtype": "vertical",
     "type": "Steerer",
     "_id": {
@@ -14529,7 +14529,7 @@
       ]
     },
     "name": "sqfi73",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -14594,7 +14594,7 @@
       ]
     },
     "name": "sqfi74",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -14659,7 +14659,7 @@
       ]
     },
     "name": "sqfi76",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -14724,7 +14724,7 @@
       ]
     },
     "name": "sqfi77",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -14789,7 +14789,7 @@
       ]
     },
     "name": "sqfi214",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -14854,7 +14854,7 @@
       ]
     },
     "name": "sqfi215",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -14919,7 +14919,7 @@
       ]
     },
     "name": "sqfi217",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -14984,7 +14984,7 @@
       ]
     },
     "name": "sqfi218",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -15049,7 +15049,7 @@
       ]
     },
     "name": "sqfi360",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -15114,7 +15114,7 @@
       ]
     },
     "name": "sqfi361",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -15179,7 +15179,7 @@
       ]
     },
     "name": "sqfi363",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -15244,7 +15244,7 @@
       ]
     },
     "name": "sqfi364",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -15309,7 +15309,7 @@
       ]
     },
     "name": "sqfi501",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -15374,7 +15374,7 @@
       ]
     },
     "name": "sqfi502",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -15439,7 +15439,7 @@
       ]
     },
     "name": "sqfi504",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -15504,7 +15504,7 @@
       ]
     },
     "name": "sqfi505",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -15569,7 +15569,7 @@
       ]
     },
     "name": "sqfi644",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -15634,7 +15634,7 @@
       ]
     },
     "name": "sqfi645",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -15699,7 +15699,7 @@
       ]
     },
     "name": "sqfi647",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -15764,7 +15764,7 @@
       ]
     },
     "name": "sqfi648",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -15829,7 +15829,7 @@
       ]
     },
     "name": "sqfi785",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -15894,7 +15894,7 @@
       ]
     },
     "name": "sqfi786",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -15959,7 +15959,7 @@
       ]
     },
     "name": "sqfi788",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -16024,7 +16024,7 @@
       ]
     },
     "name": "sqfi789",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -16089,7 +16089,7 @@
       ]
     },
     "name": "sqfi926",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -16154,7 +16154,7 @@
       ]
     },
     "name": "sqfi927",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -16219,7 +16219,7 @@
       ]
     },
     "name": "sqfi929",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -16284,7 +16284,7 @@
       ]
     },
     "name": "sqfi930",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -16349,7 +16349,7 @@
       ]
     },
     "name": "sqfi1070",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -16414,7 +16414,7 @@
       ]
     },
     "name": "sqfi1071",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -16479,7 +16479,7 @@
       ]
     },
     "name": "sqfi1073",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -16544,7 +16544,7 @@
       ]
     },
     "name": "sqfi1074",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -16609,7 +16609,7 @@
       ]
     },
     "name": "sqfi1211",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -16674,7 +16674,7 @@
       ]
     },
     "name": "sqfi1212",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -16739,7 +16739,7 @@
       ]
     },
     "name": "sqfi1214",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -16804,7 +16804,7 @@
       ]
     },
     "name": "sqfi1215",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -16869,7 +16869,7 @@
       ]
     },
     "name": "sqfi1355",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -16934,7 +16934,7 @@
       ]
     },
     "name": "sqfi1356",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -16999,7 +16999,7 @@
       ]
     },
     "name": "sqfi1358",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -17064,7 +17064,7 @@
       ]
     },
     "name": "sqfi1359",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -17129,7 +17129,7 @@
       ]
     },
     "name": "sqfi1496",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -17194,7 +17194,7 @@
       ]
     },
     "name": "sqfi1497",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -17259,7 +17259,7 @@
       ]
     },
     "name": "sqfi1499",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -17324,7 +17324,7 @@
       ]
     },
     "name": "sqfi1500",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -17389,7 +17389,7 @@
       ]
     },
     "name": "sqfi1640",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -17454,7 +17454,7 @@
       ]
     },
     "name": "sqfi1641",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -17519,7 +17519,7 @@
       ]
     },
     "name": "sqfi1643",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
@@ -17584,7 +17584,7 @@
       ]
     },
     "name": "sqfi1644",
-    "pc": "R1-D100101CAB16/MAG/PSDH-01",
+    "pc": "PSDH-01",
     "subtype": "I-dont-understand",
     "type": "Quadrupole",
     "_id": {
