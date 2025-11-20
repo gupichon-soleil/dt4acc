@@ -36,15 +36,20 @@ def initialize_magnet_pvs(builder, magnet):
     magnet_name = magnet["name"]
     # Create an element representing the magnet
     # Create PVs and link to update logic
-    # val = update_manager.peek_engine(
-    #     LatticeElementPropertyID(element_name=magnet_name, property="main_strength")
-    # )
+    val = 0.0
+    intial_k = 0.0
+    if magnet["type"] == "Quadrupole":
+        intial_k = magnet["k"]
+        val = update_manager.peek_engine(
+            LatticeElementPropertyID(element_name=magnet_name, property="main_strength")
+        )
+
     builder.aOut(
         f"{magnet_name}:Cm:set",
-        initial_value=0,
+        initial_value= intial_k,
         on_update=lambda val: handle_device_update(magnet_name, "K", val),
     )
-    rdbk = builder.aIn(f"{magnet_name}:Cm:rdbk", initial_value=0.0)
+    rdbk = builder.aIn(f"{magnet_name}:Cm:rdbk", initial_value=val)
 
     async def handle_magnet_update(device_id: str, property_id: str, value: float):
         r = await handle_device_update(
@@ -125,7 +130,7 @@ def add_pc_pvs(builder, pc_name, prefix):
 
     builder.aOut(
         f"{pc_name}:set",
-        initial_value=0.0,
+        initial_value=start_val,
         on_update=lambda val: handle_pc_update(pc_name, "set_current", val),
         PREC = 2,
     )
