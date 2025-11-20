@@ -34,16 +34,17 @@ logger = get_logger()
 
 
 def _sanitize_suffix(name: str) -> str:
-    """Convert raw identifier into Tango-safe suffix."""
-    sanitized = re.sub(r"[^A-Za-z0-9_]", "_", name)
-    sanitized = re.sub(r"_+", "_", sanitized).strip("_")
-    return sanitized.lower()
+    """Convert raw identifier into Tango-safe suffix while keeping hyphens and uppercase."""
+    sanitized = re.sub(r"[^A-Za-z0-9_-]", "-", name)
+    sanitized = sanitized.replace("_", "-")
+    sanitized = re.sub(r"-+", "-", sanitized).strip("-")
+    return sanitized.upper()
 
 
 def format_power_converter_device_name(raw_name: str) -> str:
-    """Public helper to map raw power converter identifiers to Tango device names."""
+    """Map raw power converter identifiers to Tango device names without renaming."""
     base_name = raw_name.split("/")[-1] if "/" in raw_name else raw_name
-    return f"power_converter_{_sanitize_suffix(base_name)}"
+    return _sanitize_suffix(base_name)
 
 
 def get_power_converter_device_names():

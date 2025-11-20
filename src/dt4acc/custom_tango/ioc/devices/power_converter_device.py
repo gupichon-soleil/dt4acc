@@ -45,12 +45,15 @@ class PowerConverterDevice(Device):
                 device_name = self.get_name()
                 print(f"  - Device name from get_name(): {device_name}")
                 if device_name:
-                    # Extract name from device name (format: tango_server/test/PowerConverterDevice_HS1MD4R)
+                    # Extract last path component (e.g. R1/MAG/psib_12 -> psib_12)
                     try:
-                        self.name = device_name.split('_')[-1]
+                        extracted_name = device_name.split('/')[-1]
+                        if not extracted_name:
+                            raise ValueError("Empty suffix")
+                        self.name = extracted_name
                         print(f"  - Extracted name from device name: {self.name}")
-                    except:
-                        print("  - Could not extract name from device name")
+                    except Exception as exc:
+                        print(f"  - Could not extract name from device name: {exc}")
                         raise DevFailed("Device name property not set")
                 else:
                     raise DevFailed("Device name property not set")
@@ -198,6 +201,8 @@ class PowerConverterDevice(Device):
             self._current_setpoint = float(value)
             # Use EPICS update handler with async wrapper to avoid coroutine warning
             run_async_in_background(handle_device_update)(self.name, "set_current", value)
+
+            print(f"Updated current setpoint to {value}, device name: {self.name}")
             # Update readback to match EPICS behavior
             self._current_readback = value
             logger.info(f"Updated current setpoint to {value}")
