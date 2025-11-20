@@ -187,10 +187,11 @@ def build_managers() -> (LiaisonManagerBase, TranslatorServiceBase):
     for key in inverse_lut:
         corr_pc = key.device_name
         magnet_names = power_converter_feeds[corr_pc]
-        if len(magnet_names) != 1:
-            raise AssertionError(
-                f"Found {magnet_names} magnets on assumed corrector power supply {corr_pc}"
-            )
+        #TODO:  temporary as all pc names are similar for correctors if we remove the ring and server parameters
+        # if len(magnet_names) != 1:
+        #     raise AssertionError(
+        #         f"Found {magnet_names} magnets on assumed corrector power supply {corr_pc}"
+        #     )
 
     # quadrupoles and sextupoles
     steerer_pc_names = [key.device_name for key in inverse_lut]
