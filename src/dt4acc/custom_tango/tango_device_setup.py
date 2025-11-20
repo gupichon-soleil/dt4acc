@@ -4,6 +4,7 @@ Tango Device Setup - Mirrors EPICS pv_setup.py structure
 Registers all devices from ioc/devices folder and aligns with EPICS implementation.
 """
 
+import re
 import numpy as np
 from tango import Database, DbDevInfo, DevFailed, AttrWriteType, DevState
 from tango.server import Device, attribute, command, device_property
@@ -30,6 +31,24 @@ from dt4acc.custom_tango.ioc.devices.other_pvs_device import OtherPVsDevice
 from dt4acc.custom_tango.ioc.devices.tune_device import TuneDevice
 
 logger = get_logger()
+
+
+def _sanitize_suffix(name: str) -> str:
+    """Convert raw identifier into Tango-safe suffix."""
+    sanitized = re.sub(r"[^A-Za-z0-9_]", "_", name)
+    sanitized = re.sub(r"_+", "_", sanitized).strip("_")
+    return sanitized.lower()
+
+
+def format_power_converter_device_name(raw_name: str) -> str:
+    """Public helper to map raw power converter identifiers to Tango device names."""
+    base_name = raw_name.split("/")[-1] if "/" in raw_name else raw_name
+    return f"power_converter_{_sanitize_suffix(base_name)}"
+
+
+def get_power_converter_device_names():
+    """Return formatted power converter device names derived from the data source."""
+    return [format_power_converter_device_name(name) for name in get_unique_power_converters()]
 
 
 def flag_not_handling(device_name: str, val: object):
@@ -67,12 +86,12 @@ def initialize_magnet_devices():
                 
                 magnet_devices.append(magnet_info)
         
-        logger.info(f"✅ Created {len(magnet_devices)} magnet devices")
-        print(f"✅ Created {len(magnet_devices)} magnet devices")
+        logger.info(f" Created {len(magnet_devices)} magnet devices")
+        print(f" Created {len(magnet_devices)} magnet devices")
         
     except Exception as e:
-        logger.error(f"❌ Failed to initialize magnet devices: {e}")
-        print(f"❌ Failed to initialize magnet devices: {e}")
+        logger.error(f" Failed to initialize magnet devices: {e}")
+        print(f" Failed to initialize magnet devices: {e}")
     
     return magnet_devices
 
@@ -87,8 +106,8 @@ def initialize_power_converter_devices():
     power_converter_devices = []
     
     try:
-        logger.info("🔧 Initializing power converter devices...")
-        print("🔧 Initializing power converter devices...")
+        logger.info(" Initializing power converter devices...")
+        print(" Initializing power converter devices...")
         
         for pc_name in get_unique_power_converters():
             logger.info(f"  - Creating power converter device: {pc_name}")
@@ -97,22 +116,23 @@ def initialize_power_converter_devices():
             # Get associated magnets
             magnets = get_magnets_per_power_converters(pc_name)
             magnet_list = [item["name"] for item in magnets]
+            device_name = format_power_converter_device_name(pc_name)
             
             # Store power converter device info for registration
             pc_info = {
-                "name": pc_name,
+                "name": device_name,
                 "magnet_list": magnet_list,
                 "class": "PowerConverterDevice"
             }
             
             power_converter_devices.append(pc_info)
         
-        logger.info(f"✅ Created {len(power_converter_devices)} power converter devices")
-        print(f"✅ Created {len(power_converter_devices)} power converter devices")
+        logger.info(f" Created {len(power_converter_devices)} power converter devices")
+        print(f" Created {len(power_converter_devices)} power converter devices")
         
     except Exception as e:
-        logger.error(f"❌ Failed to initialize power converter devices: {e}")
-        print(f"❌ Failed to initialize power converter devices: {e}")
+        logger.error(f" Failed to initialize power converter devices: {e}")
+        print(f" Failed to initialize power converter devices: {e}")
     
     return power_converter_devices
 
@@ -126,8 +146,8 @@ def register_all_devices(server_name="R1", instance_name="MAG"):
         instance_name (str): Instance name
     """
     try:
-        logger.info("📝 Registering all devices in database...")
-        print("📝 Registering all devices in database...")
+        logger.info(" Registering all devices in database...")
+        print(" Registering all devices in database...")
         
         db = Database()
         
@@ -141,18 +161,15 @@ def register_all_devices(server_name="R1", instance_name="MAG"):
             db_device_info.name = f"{server_name}/{instance_name}/{device_name}"
             try:
                 db.add_device(db_device_info)
-                logger.info(f"  ✅ Registered magnet device: {device_name}")
+                logger.info(f"   Registered magnet device: {device_name}")
             except Exception as e:
-                logger.info(f"  ⚠️ Magnet device {device_name} already registered: {e}")
+                logger.info(f"   Magnet device {device_name} already registered: {e}")
         
         # Register power converter devices
         power_converter_devices = initialize_power_converter_devices()
         for i, device_info in enumerate(power_converter_devices):
 
-            # Extract the pieces
-            full = device_info['name']
-            server_name, instance_name, device_name = full.split('/')
-
+            device_name = device_info['name']
 
             db_device_info = DbDevInfo()
             db_device_info._class = device_info['class']
@@ -160,9 +177,9 @@ def register_all_devices(server_name="R1", instance_name="MAG"):
             db_device_info.name = f"{server_name}/{instance_name}/{device_name}"
             try:
                 db.add_device(db_device_info)
-                logger.info(f"  ✅ Registered power converter device: {device_name}")
+                logger.info(f"   Registered power converter device: {device_name}")
             except Exception as e:
-                logger.info(f"  ⚠️ Power converter device {device_name} already registered: {e}")
+                logger.info(f"   Power converter device {device_name} already registered: {e}")
         
         # Register Twiss/Orbit device (contains all twiss, orbit, and BPM attributes)
         db_device_info = DbDevInfo()
@@ -171,9 +188,9 @@ def register_all_devices(server_name="R1", instance_name="MAG"):
         db_device_info.name = f"{server_name}/{instance_name}/twiss_orbit_device"
         try:
             db.add_device(db_device_info)
-            logger.info("  ✅ Registered Twiss/Orbit device (includes BPM attributes)")
+            logger.info("  Registered Twiss/Orbit device (includes BPM attributes)")
         except Exception as e:
-            logger.info(f"  ⚠️ Twiss/Orbit device already registered: {e}")
+            logger.info(f"   Twiss/Orbit device already registered: {e}")
         
         # Register Master Clock device (dedicated device for master clock functionality)
         db_device_info = DbDevInfo()
@@ -182,9 +199,9 @@ def register_all_devices(server_name="R1", instance_name="MAG"):
         db_device_info.name = f"{server_name}/{instance_name}/master_clock_device"
         try:
             db.add_device(db_device_info)
-            logger.info("  ✅ Registered Master Clock device")
+            logger.info("   Registered Master Clock device")
         except Exception as e:
-            logger.info(f"  ⚠️ Master Clock device already registered: {e}")
+            logger.info(f"   Master Clock device already registered: {e}")
         
         # Register Other PVs device (dedicated device for dummy and current values)
         db_device_info = DbDevInfo()
@@ -193,9 +210,9 @@ def register_all_devices(server_name="R1", instance_name="MAG"):
         db_device_info.name = f"{server_name}/{instance_name}/other_pvs_device"
         try:
             db.add_device(db_device_info)
-            logger.info("  ✅ Registered Other PVs device")
+            logger.info("   Registered Other PVs device")
         except Exception as e:
-            logger.info(f"  ⚠️ Other PVs device already registered: {e}")
+            logger.info(f"   Other PVs device already registered: {e}")
         
         # Register BPM device (if separate BPM functionality is needed)
         db_device_info = DbDevInfo()
@@ -204,9 +221,9 @@ def register_all_devices(server_name="R1", instance_name="MAG"):
         db_device_info.name = f"{server_name}/{instance_name}/bpm_device"
         try:
             db.add_device(db_device_info)
-            logger.info("  ✅ Registered BPM device")
+            logger.info("   Registered BPM device")
         except Exception as e:
-            logger.info(f"  ⚠️ BPM device already registered: {e}")
+            logger.info(f"   BPM device already registered: {e}")
         
         # Register cavity devices (one per cavity)
         for cavity_name in cavity_names:
@@ -218,9 +235,9 @@ def register_all_devices(server_name="R1", instance_name="MAG"):
             # Note: Device properties are set in the device class itself, not during registration
             try:
                 db.add_device(db_device_info)
-                logger.info(f"  ✅ Registered cavity device: {device_name}")
+                logger.info(f"   Registered cavity device: {device_name}")
             except Exception as e:
-                logger.info(f"  ⚠️ Cavity device {device_name} already registered: {e}")
+                logger.info(f"   Cavity device {device_name} already registered: {e}")
         
         # Register Tune device (dedicated device for tune measurements)
         db_device_info = DbDevInfo()
@@ -229,16 +246,16 @@ def register_all_devices(server_name="R1", instance_name="MAG"):
         db_device_info.name = f"{server_name}/{instance_name}/tune_device"
         try:
             db.add_device(db_device_info)
-            logger.info("  ✅ Registered Tune device")
+            logger.info("   Registered Tune device")
         except Exception as e:
-            logger.info(f"  ⚠️ Tune device already registered: {e}")
+            logger.info(f"   Tune device already registered: {e}")
         
-        logger.info("✅ All devices registered successfully")
-        print("✅ All devices registered successfully")
+        logger.info(" All devices registered successfully")
+        print(" All devices registered successfully")
         
     except Exception as e:
-        logger.error(f"❌ Failed to register devices: {e}")
-        print(f"❌ Failed to register devices: {e}")
+        logger.error(f" Failed to register devices: {e}")
+        print(f" Failed to register devices: {e}")
         raise
 
 
@@ -252,8 +269,8 @@ def get_all_device_classes():
     device_classes = []
     
     try:
-        logger.info("🔧 Collecting all device classes...")
-        print("🔧 Collecting all device classes...")
+        logger.info(" Collecting all device classes...")
+        print("Collecting all device classes...")
         
         # Add existing device classes - these contain all the attributes as methods
         device_classes.extend([
@@ -267,11 +284,11 @@ def get_all_device_classes():
             TuneDevice,  # Dedicated device for tune measurements
         ])
         
-        logger.info(f"✅ Collected {len(device_classes)} device classes")
-        print(f"✅ Collected {len(device_classes)} device classes")
+        logger.info(f" Collected {len(device_classes)} device classes")
+        print(f" Collected {len(device_classes)} device classes")
         
     except Exception as e:
-        logger.error(f"❌ Failed to collect device classes: {e}")
-        print(f"❌ Failed to collect device classes: {e}")
+        logger.error(f" Failed to collect device classes: {e}")
+        print(f" Failed to collect device classes: {e}")
     
     return device_classes 

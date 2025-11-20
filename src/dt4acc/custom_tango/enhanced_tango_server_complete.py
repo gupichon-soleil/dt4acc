@@ -15,7 +15,12 @@ sys.path.append(os.path.join(os.path.dirname(__file__), '..', '..'))
 
 from tango.server import run
 
-from dt4acc.custom_tango.tango_device_setup import register_all_devices, get_all_device_classes
+from dt4acc.custom_tango.tango_device_setup import (
+    register_all_devices,
+    get_all_device_classes,
+    get_power_converter_device_names,
+)
+from dt4acc.custom_tango.server_config import SERVER_NAME, INSTANCE_NAME
 from dt4acc.core.utils.logger import get_logger
 
 logger = get_logger()
@@ -36,14 +41,14 @@ def force_exit(signum, frame):
 
 def force_shutdown():
     """Force shutdown immediately without waiting."""
-    print("🚀 Force shutdown initiated...")
-    logger.info("🚀 Force shutdown initiated...")
+    
+    logger.info(" Force shutdown initiated...")
 
     # Set shutdown event
     shutdown_event.set()
 
     # Force exit immediately
-    print("🚀 Force exiting...")
+    print(" Force exiting...")
     import sys
     sys.exit(1)
 
@@ -100,11 +105,11 @@ def cleanup_and_exit():
 
         # Force kill if still alive
         if tango_server_thread.is_alive():
-            print("⚠️ Tango server thread still alive, forcing termination...")
+            print(" Tango server thread still alive, forcing termination...")
             # Note: Python threads can't be forcefully killed, but we can mark them as daemon
 
-    print("✅ Cleanup completed")
-    logger.info("✅ Cleanup completed")
+    
+    logger.info(" Cleanup completed")
 
     # Restore original asyncio.create_task
     global original_create_task
@@ -124,7 +129,7 @@ def cleanup_and_exit():
         logger.info(" Global event loop stopped")
 
     # Force exit immediately to prevent blocking
-    print("🚀 Force exiting to prevent blocking...")
+    
     print(" Exiting gracefully")
     import sys
     sys.exit(1)
@@ -134,19 +139,19 @@ def start_tango_server():
     """Start the Tango server in a separate thread."""
 
     def server_worker():
-        print("🚀 Tango server worker thread started")
+        
         logger.info(" Tango server worker thread started")
 
         # CREATE & SET EVENT LOOP FOR THIS THREAD BEFORE TANGO INIT
         global global_event_loop
         global_event_loop = asyncio.new_event_loop()
         asyncio.set_event_loop(global_event_loop)
-        print("🌐 Event loop initialized for Tango server thread")
-        logger.info("🌐 Event loop initialized for Tango server thread")
+        
+        logger.info(" Event loop initialized for Tango server thread")
         try:
             print(" Registering Tango devices...")
             logger.info(" Registering Tango devices...")
-            register_all_devices("R1", "MAG")
+            register_all_devices(SERVER_NAME, INSTANCE_NAME)
 
             print(" Tango server initialized and ready!")
             logger.info(" Tango server initialized and ready!")
@@ -156,11 +161,11 @@ def start_tango_server():
 
             # Get device classes and start the Tango server
             device_classes = get_all_device_classes()
-            run(device_classes, args=["R1", "MAG"])
+            run(device_classes, args=[SERVER_NAME, INSTANCE_NAME])
 
         except Exception as e:
-            print(f"❌ Tango server worker thread failed: {e}")
-            logger.error(f"❌ Tango server worker thread failed: {e}")
+            print(f" Tango server worker thread failed: {e}")
+            logger.error(f" Tango server worker thread failed: {e}")
         finally:
             print(" Tango server worker thread ending")
             logger.info(" Tango server worker thread ending")
@@ -170,8 +175,8 @@ def start_tango_server():
     thread = threading.Thread(target=server_worker, daemon=False)
     thread.start()
 
-    print(f"🚀 Tango server thread created: {thread.name}")
-    logger.info(f"🚀 Tango server thread created: {thread.name}")
+    
+    logger.info(f" Tango server thread created: {thread.name}")
 
     return thread
 
@@ -188,32 +193,47 @@ def wait_for_tango_server_ready():
         try:
             from tango import Database
             db = Database()
-            db.get_device_info("R1/test/twiss_orbit_twiss_device")
+            device_name = f"{SERVER_NAME}/{INSTANCE_NAME}/twiss_orbit_device"
+            db.get_device_info(device_name)
             print(" Tango server is ready and responding!")
             logger.info(" Tango server is ready and responding!")
             return True
 
         except Exception as e:
             attempt += 1
-            print(f"⏳ Waiting for Tango server... (attempt {attempt}/{max_attempts})")
+            print(f"⏳ Waiting for Tango server... (attempt {attempt}/{max_attempts}) :: {e}")
             time.sleep(1)
 
-    print("❌ Tango server failed to become ready within timeout")
-    logger.error("❌ Tango server failed to become ready within timeout")
+    
+    logger.error(" Tango server failed to become ready within timeout")
     return False
+
+
+def _build_critical_devices():
+    """Compose list of devices that must respond before moving on."""
+    devices = [
+        f"{SERVER_NAME}/{INSTANCE_NAME}/twiss_orbit_device",
+        f"{SERVER_NAME}/{INSTANCE_NAME}/bpm_device",
+    ]
+
+    try:
+        converter_names = get_power_converter_device_names()
+        for name in converter_names[:5]:
+            devices.append(f"{SERVER_NAME}/{INSTANCE_NAME}/{name}")
+    except Exception as exc:
+        print(f" Unable to derive power converter list from data: {exc}")
+        logger.warning("Unable to derive power converter list: %s", exc)
+
+    return devices
 
 
 def wait_for_devices_ready():
     """Wait for specific devices to be accessible before starting heartbeat."""
-    print("⏳ Waiting for specific devices to be accessible...")
-    logger.info("⏳ Waiting for specific devices to be accessible...")
+    print(" Waiting for specific devices to be accessible...")
+    logger.info(" Waiting for specific devices to be accessible...")
 
     # List of critical devices that heartbeat needs
-    critical_devices = [
-        "R1/test/power_converter_VS3P2T5R",
-        "R1/test/twiss_orbit_device",
-        "R1/test/bpm_device"
-    ]
+    critical_devices = _build_critical_devices()
 
     max_attempts = 50  # 60 seconds max wait
     attempt = 0
@@ -244,11 +264,11 @@ def wait_for_devices_ready():
             pass
 
         attempt += 1
-        print(f"⏳ Waiting for devices... (attempt {attempt}/{max_attempts})")
+        print(f" Waiting for devices... (attempt {attempt}/{max_attempts})")
         time.sleep(1)
 
-    print("❌ Critical devices failed to become accessible within timeout")
-    logger.error("❌ Critical devices failed to become accessible within timeout")
+    print(" Critical devices failed to become accessible within timeout")
+    logger.error("Critical devices failed to become accessible within timeout")
     return False
 
 
@@ -270,7 +290,7 @@ def shutdown_helper():
         os.kill(main_pid, signal.SIGKILL)
 
     except Exception as e:
-        print(f"❌ Failed to shutdown: {e}")
+        print(f" Failed to shutdown: {e}")
         os._exit(1)
 
 
@@ -281,8 +301,8 @@ def main():
         os.environ["server"] = "tango"
 
         # Set Tango server/instance names for view prefix (required for device names)
-        server_name = "R1"
-        instance_name = "MAG"
+        server_name = SERVER_NAME
+        instance_name = INSTANCE_NAME
         os.environ["TANGO_SERVER_NAME"] = server_name
         os.environ["TANGO_INSTANCE_NAME"] = instance_name
         print(f"Setting Tango server name: {server_name}/{instance_name}")
@@ -316,7 +336,7 @@ def main():
         print("STEP 2: Waiting for Tango Server to be Ready")
         print("=" * 50)
         if not wait_for_tango_server_ready():
-            print("❌ Cannot continue - Tango server not ready")
+            print(" Cannot continue - Tango server not ready")
             # cleanup_and_exit()
             # return
 
@@ -324,22 +344,22 @@ def main():
         print("=" * 50)
         print("STEP 2.5: Waiting 25 Seconds for Server Stability")
         print("=" * 50)
-        print("⏳ Waiting 25 seconds for Tango server to be completely stable...")
+        print(" Waiting 25 seconds for Tango server to be completely stable...")
         logger.info("⏳ Waiting 25 seconds for Tango server to be completely stable...")
 
-        for i in range(25, 0, -1):
+        for i in range(15, 0, -1):
             print(f"⏳ Server stability countdown: {i} seconds remaining...")
             time.sleep(1)
 
-        print("✅ Server stability wait completed!")
-        logger.info("✅ Server stability wait completed!")
+        print("Server stability wait completed!")
+        logger.info(" Server stability wait completed!")
 
         # STEP 2.6: Wait for critical devices to be accessible
         print("=" * 50)
         print("STEP 2.6: Waiting for Critical Devices to be Accessible")
         print("=" * 50)
         if not wait_for_devices_ready():
-            print("❌ Cannot continue - Critical devices not accessible")
+            print(" Cannot continue - Critical devices not accessible")
             # cleanup_and_exit()
             # return
 
@@ -347,9 +367,9 @@ def main():
         print("=" * 50)
         print("STEP 3: Heartbeat Monitoring (Disabled - Use Separate File)")
         print("=" * 50)
-        print("💓 Heartbeat monitoring is now in separate file: heartbeat_monitor.py")
-        print("💓 Run heartbeat_monitor.py in a separate terminal after server is ready")
-        logger.info("💓 Heartbeat monitoring is now in separate file: heartbeat_monitor.py")
+        print(" Heartbeat monitoring is now in separate file: heartbeat_monitor.py")
+        print(" Run heartbeat_monitor.py in a separate terminal after server is ready")
+        logger.info("Heartbeat monitoring is now in separate file: heartbeat_monitor.py")
 
         # STEP 4: Start Global Event Loop for DelayExecution Tasks (EPICS-style)
         print("=" * 50)
@@ -379,8 +399,8 @@ def main():
                 global_event_loop.run_forever()
 
             except Exception as e:
-                print(f"❌ Global event loop failed: {e}")
-                logger.error(f"❌ Global event loop failed: {e}")
+                print(f" Global event loop failed: {e}")
+                logger.error(f" Global event loop failed: {e}")
 
         # Start global event loop thread
         global_loop_thread = threading.Thread(target=run_global_event_loop, daemon=True)
@@ -396,8 +416,8 @@ def main():
             print(" Global event loop is running and ready")
             logger.info("Global event loop is running and ready")
         else:
-            print("⚠️ Global event loop not running yet, waiting...")
-            logger.warning("⚠️ Global event loop not running yet, waiting...")
+            print(" Global event loop not running yet, waiting...")
+            logger.warning(" Global event loop not running yet, waiting...")
             time.sleep(2)
 
         # Monkey-patch asyncio.create_task to use our global event loop in Tango mode
@@ -410,8 +430,8 @@ def main():
             if global_event_loop and global_event_loop.is_running():
                 # Use global event loop for Tango mode
                 future = asyncio.run_coroutine_threadsafe(coro, global_event_loop)
-                print(f"🔄 Task scheduled in global event loop: {future}")
-                logger.info(f"🔄 Task scheduled in global event loop: {future}")
+                print(f" Task scheduled in global event loop: {future}")
+                logger.info(f" Task scheduled in global event loop: {future}")
                 return future
             else:
                 # Fall back to original behavior
@@ -448,8 +468,8 @@ def main():
                 logger.warning(" Test task did not complete within timeout")
 
         except Exception as e:
-            print(f"⚠️ Test task failed: {e}")
-            logger.warning(f"⚠️ Test task failed: {e}")
+            print(f" Test task failed: {e}")
+            logger.warning(f" Test task failed: {e}")
 
         # STEP 5: Monitor Tango server and global event loop
         print("=" * 50)
@@ -463,20 +483,20 @@ def main():
             while True:
                 # Check if Tango server thread is still alive
                 if not tango_server_thread.is_alive():
-                    print("❌ Tango server thread died!")
-                    logger.error("❌ Tango server thread died!")
+                    print(" Tango server thread died!")
+                    logger.error(" Tango server thread died!")
                     break
 
                 # Check if global event loop thread is still alive
                 if not global_loop_thread.is_alive():
-                    print("❌ Global event loop thread died!")
-                    logger.error("❌ Global event loop thread died!")
+                    
+                    logger.error(" Global event loop thread died!")
                     break
 
                 # Check if global event loop is still running
                 if not global_event_loop.is_running():
-                    print("❌ Global event loop stopped!")
-                    logger.error("❌ Global event loop stopped!")
+                    
+                    logger.error(" Global event loop stopped!")
                     break
 
                 time.sleep(10)  # Check every 10 seconds
@@ -485,8 +505,8 @@ def main():
             print(" Keyboard interrupt received...")
             cleanup_and_exit()
         except Exception as e:
-            print(f"❌ Server monitoring failed: {e}")
-            logger.error(f"❌ Server monitoring failed: {e}")
+            
+            logger.error(f" Server monitoring failed: {e}")
             cleanup_and_exit()
         finally:
             # Ensure cleanup happens even on normal exit
@@ -494,8 +514,8 @@ def main():
             cleanup_and_exit()
 
     except Exception as e:
-        print(f"❌ Enhanced Tango server failed: {e}")
-        logger.error(f"❌ Enhanced Tango server failed: {e}")
+        print(f" Enhanced Tango server failed: {e}")
+        logger.error(f"Enhanced Tango server failed: {e}")
         cleanup_and_exit()
 
 

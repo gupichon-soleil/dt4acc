@@ -1,8 +1,9 @@
-SERVER_NAME = "tango_server/test"
+SERVER_NAME = "R1"
 INSTANCE_NAME = "MAG"
 
 
-SERVER_CLASS = "PowerConverterServer"
+# Keep instance name configurable but align class with user requirement
+SERVER_CLASS = "Mag"
 SERVER_INSTANCE = f"{SERVER_CLASS}/{INSTANCE_NAME}"
 
 

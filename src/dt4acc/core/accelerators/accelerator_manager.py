@@ -8,9 +8,20 @@ from ..calculations.pyat_calculator import PyAtTwissCalculator, PyAtOrbitCalcula
 from ..utils.logger import get_logger
 from ..views.shared_view import get_view_instance
 from ...custom_epics.utils.bpm_mimicry import BPMMimicry
-
+from pathlib import Path
 logger = get_logger()
 
+_DATA_FILE = (
+        Path(__file__)
+        .resolve()  # .../src/dt4acc/custom_epics/queries_json.py
+        .parent
+        .parent
+        .parent  # .../src/dt4acc/custom_epics/data
+        / "custom_epics"
+        / "data"
+        / "maxiv"
+        / "R1_lattice_json_from_pyat.json"
+)
 
 def convert_element(elem):
     """Convert a JSON AT dictionary to a pyAT element object."""
@@ -119,7 +130,7 @@ class AcceleratorManager:
             # from lat2db.model.accelerator import Accelerator
             # acc_model = Accelerator(file_name ="bessyii_lattice_json.json", from_json= True)
 
-            bessyii_json_file = "R1_lattice_json_from_pyat.json"
+            bessyii_json_file = _DATA_FILE
             # with open(bessyii_json_file, "rt") as fp:
             #     ring_lattice = json.load(fp)
             #
