@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Union, Sequence
+from typing import Union, Sequence, Optional
 
 
 @dataclass
@@ -29,3 +29,4 @@ class Magnet:
     forward_curve: CurveBasedConversionInfo = None
     backward_curve: CurveBasedConversionInfo = None
     pc: str = ""
+    k: Optional[float] = None

@@ -14534,7 +14534,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "2878af169dcf992a76b56623"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -14599,7 +14600,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "39d662324d2f3030e0307a53"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -14664,7 +14666,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "ebc3d4f15c0a7506fe31b7a7"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -14729,7 +14732,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "d544afab865a91c5625588fe"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -14794,7 +14798,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "62e2dcada547ed4d9d245e5d"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -14859,7 +14864,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "b3d73be297b10d745fcb1eaa"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -14924,7 +14930,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "ecf67a85c508a73815f045e5"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -14989,7 +14996,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "ca8f509f561be3fcabe7ba37"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -15054,7 +15062,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "f08960e5c324324e62101235"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -15119,7 +15128,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "851ba6d9a7f829304c4389a7"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -15184,7 +15194,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "8c7c3441fce6c99bca85589d"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -15249,7 +15260,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "3f46ba7f91e60f56070c217e"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -15314,7 +15326,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "87a50291f6b619261aa05692"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -15379,7 +15392,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "55f609e3e8ab037e7786f67d"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -15444,7 +15458,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "3c3f2722295470685aa50cb2"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -15509,7 +15524,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "9824bb88f4c0f8584c625bf1"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -15574,7 +15590,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "b3f5657971446d67e4007e86"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -15639,7 +15656,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "e1f84601f6f2824c2d48f968"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -15704,7 +15722,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "21cc3149012a1216ee95b621"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -15769,7 +15788,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "9aec74c2e18070cf86362ef8"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -15834,7 +15854,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "68f9a12e22c4ff515357aca7"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -15899,7 +15920,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "38a3820abd0f0abeb85ff6f1"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -15964,7 +15986,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "4d3c7462515ab4c31c2febb9"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -16029,7 +16052,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "840266fb7ba451ae6bf24b5a"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -16094,7 +16118,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "8de88cb63ca0374c466c3176"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -16159,7 +16184,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "7a1d4dfb144ea6137f9f0345"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -16224,7 +16250,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "9a3dab299367d25630932946"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -16289,7 +16316,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "834b39dafae99b8173987206"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -16354,7 +16382,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "a398b348ef061518ada6fc20"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -16419,7 +16448,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "76355d9a66a0600223b20d95"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -16484,7 +16514,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "e2d3c2a0a4f6a94aa9599b57"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -16549,7 +16580,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "6cfd221234edff79a9bddb0d"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -16614,7 +16646,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "156ae9d9c468be51f1578f52"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -16679,7 +16712,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "4a1b8e62b2c053a4f0b3a9b8"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -16744,7 +16778,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "a730535e9c457dfa0e202473"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -16809,7 +16844,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "3739a0b6c2d2d6388431a8bd"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -16874,7 +16910,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "6046cde57e69dd242f07fec5"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -16939,7 +16976,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "8e775883e8d04532aedc11d3"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -17004,7 +17042,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "ed51aa37fd51c37cf49220b6"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -17069,7 +17108,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "570fb23d80bb6c2fde6a3944"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -17134,7 +17174,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "989a00649a62c6ff7d579875"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -17199,7 +17240,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "77d85737e05c2f5f42ef31bb"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -17264,7 +17306,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "9cfcb31f828dc464ae336b87"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -17329,7 +17372,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "0277662ab148645ee082e3e1"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -17394,7 +17438,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "e546d0c84915351ce83472a8"
-    }
+    },
+    "k": 5.016025251767882
   },
   {
     "backward_curve": {
@@ -17459,7 +17504,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "0da66192b37c9bf0214e57fb"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -17524,7 +17570,8 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "3bea941a5a39084a323314b8"
-    }
+    },
+    "k": 4.9960329160773735
   },
   {
     "backward_curve": {
@@ -17589,6 +17636,7 @@
     "type": "Quadrupole",
     "_id": {
       "$oid": "936715846aa290fef7bb8ac0"
-    }
+    },
+    "k": 5.016025251767882
   }
 ]
