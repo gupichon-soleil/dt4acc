@@ -105,7 +105,7 @@ def element_method(element_name: str, yp: YellowPages):
 
 def extract_host_element_name(element_name: str, yp: YellowPages) -> str:
     if element_name in yp.vertical_steerer_names() or element_name in yp.horizontal_steerer_names():
-        return element_name[1:]
+        return element_name
     return element_name
 
 
@@ -168,7 +168,7 @@ def build_managers() -> (LiaisonManagerBase, TranslatorServiceBase):
     # I use that I know one pc goes to one steerer
     inverse_lut = {
         DevicePropertyID(device_name=info.pc, property="set_current"): (
-            LatticeElementPropertyID(element_name=info.name[1:], property="x_kick"),
+            LatticeElementPropertyID(element_name=info.name, property="x_kick"),
         )
         for info in infos
         if info.name in yp.horizontal_steerer_names()
@@ -176,7 +176,7 @@ def build_managers() -> (LiaisonManagerBase, TranslatorServiceBase):
     inverse_lut.update(
         {
             DevicePropertyID(device_name=info.pc, property="set_current"): (
-                LatticeElementPropertyID(element_name=info.name[1:], property="y_kick"),
+                LatticeElementPropertyID(element_name=info.name, property="y_kick"),
             )
             for info in infos
             if info.name in yp.vertical_steerer_names()

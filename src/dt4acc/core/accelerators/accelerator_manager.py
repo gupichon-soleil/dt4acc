@@ -20,7 +20,7 @@ _DATA_FILE = (
         / "custom_epics"
         / "data"
         / "maxiv"
-        / "R1_lattice_json_from_pyat.json"
+        / "R1_lat.json"
 )
 
 def convert_element(elem):

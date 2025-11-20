@@ -42,7 +42,7 @@ def estimate_shift(element, eps=1e-8):
 
 
 def manipulate_kick(
-    kick_angles: Tuple[float, float], kick_x=None, kick_y=None
+        kick_angles: Tuple[float, float], kick_x=None, kick_y=None
 ) -> Tuple[float, float]:
     kick_angles = kick_angles.copy()
     if kick_x is not None:
@@ -50,6 +50,15 @@ def manipulate_kick(
     if kick_y is not None:
         kick_angles[1] = kick_y
     return kick_angles
+
+
+def guess_multipole_main_strength_index(element, property_id: str):
+    """Guessing main strength for multipole by finding the coefficient with the largest value at rref
+    """
+    rref = 10e-3
+    mul = np.absolute(element.PolynomB) * rref ** np.arange(len(element.PolynomB))
+    idx = mul.argmax()
+    return idx
 
 
 class ElementProxy(ElementInterface):
@@ -143,6 +152,17 @@ class ElementProxy(ElementInterface):
                 element.update(H=value)
             elif "Quadrupole" in element_type:
                 element.update(K=value)
+            elif "Multipole" in element_type:
+                # todo review how to handle multipoles with several components
+                idx = guess_multipole_main_strength_index(element, property_id)
+                if idx == 1:
+                    element.update(K=value)
+                elif idx == 2:
+                    element.update(H=value)
+                else:
+                    raise NotImplementedError(
+                        f"setting main strength for multipole index {idx} not yet implemented"
+                    )
             else:
                 raise NotImplementedError(
                     f"Don't know how to set main strength for element {element_type}"
@@ -207,9 +227,6 @@ class ElementProxy(ElementInterface):
             raise AssertionError(f"Did not expect kick {property_id}")
         return element.KickAngle[idx]
 
-
-
-
     def peek(self, property_id: str) -> float:
         if property_id in ["K", "H", "main_strength"]:
             return self.peek_main_strength(property_id)
@@ -238,6 +255,11 @@ class ElementProxy(ElementInterface):
                     f"Not handling {property_id} for element {element_type}"
                 )
             return element.H
+        elif element_type == "Multipole":
+            # todo review how to handle multipoles with several components
+            idx = guess_multipole_main_strength_index(element, property_id)
+            val = element.PolynomB[idx]
+            return val
         else:
             raise NotImplementedError(
                 f"main strength not implemented for element {element_type}"

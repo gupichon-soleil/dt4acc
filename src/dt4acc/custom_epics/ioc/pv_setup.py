@@ -108,10 +108,10 @@ def add_pc_pvs(builder, pc_name, prefix):
 
     # Create power converter setpoint and readback PVs
     # Todo: put it to power converters directly
-    # vals = update_manager.device_value_from_peeking_engine(
-    #     DevicePropertyID(device_name=pc_name, property="set_current")
-    # )
-    # start_val = np.asarray(vals).mean()
+    vals = update_manager.device_value_from_peeking_engine(
+        DevicePropertyID(device_name=pc_name, property="set_current")
+    )
+    start_val = np.asarray(vals).mean()
     rdbk = builder.aOut(f"{pc_name}:rdbk", initial_value=0.0, PREC=2)
 
     async def handle_pc_update(device_id: str, property_id: str, value: float):
