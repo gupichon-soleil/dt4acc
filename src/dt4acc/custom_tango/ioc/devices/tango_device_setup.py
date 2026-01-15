@@ -120,11 +120,11 @@ def register_all_devices():
                 logger.error(f"❌ Failed to register magnet {magnet_name}: {e}")
 
     # ------------------------------------------------------------
-    # 2) Virtual / physics devices
+    # 2) Virtual / r1 devices
     # ------------------------------------------------------------
 
     # Twiss + orbit + BPM combined device
-    twiss_name = "PHYSICS/MAXIV/TWISS_ORBIT"
+    twiss_name = "R1/CTL/SOFB-01"
     try:
         domain, family, _ = _split_domain_family_member(twiss_name)
         server_name = domain
@@ -142,7 +142,7 @@ def register_all_devices():
         logger.error(f"❌ Failed to register TwissOrbitDevice: {e}")
 
     # Master clock
-    mc_name = "PHYSICS/MAXIV/MASTER_CLOCK"
+    mc_name = "R1/CTL/MASTER_CLOCK"
     try:
         domain, family, _ = _split_domain_family_member(mc_name)
         server_name = domain
@@ -160,7 +160,7 @@ def register_all_devices():
         logger.error(f"❌ Failed to register MasterClockDevice: {e}")
 
     # OtherPVs
-    other_name = "PHYSICS/MAXIV/OTHERS"
+    other_name = "R1/CTL/OTHERS"
     try:
         domain, family, _ = _split_domain_family_member(other_name)
         server_name = domain
@@ -178,7 +178,7 @@ def register_all_devices():
         logger.error(f"❌ Failed to register OtherPVsDevice: {e}")
 
     # Tune device
-    tune_name = "PHYSICS/MAXIV/TUNE"
+    tune_name = "R1/DIA/TUMON-01"
     try:
         domain, family, _ = _split_domain_family_member(tune_name)
         server_name = domain
@@ -196,7 +196,7 @@ def register_all_devices():
         logger.error(f"❌ Failed to register TuneDevice: {e}")
 
     # BPM Manager device
-    bpm_manager_name = "PHYSICS/MAXIV/BPM_MANAGER"
+    bpm_manager_name = "R1/DIA/BPM_MANAGER"
     try:
         domain, family, _ = _split_domain_family_member(bpm_manager_name)
         server_name = domain
@@ -215,7 +215,7 @@ def register_all_devices():
 
     # Cavities: MAXIV/RF/CAVH1T8R, etc.
     for cav in cavity_names:
-        cav_name = f"MAXIV/RF/{cav}"
+        cav_name = f"R1/RF/{cav}"
         try:
             domain, family, _ = _split_domain_family_member(cav_name)
             server_name = domain

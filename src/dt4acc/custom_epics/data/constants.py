@@ -9,7 +9,7 @@ class Ringparameters:
     brho: float
     energy: float
 
-ring_parameters = Ringparameters(freq=0.0, brho=5.67229387129245, energy=1.7e9)
+ring_parameters = Ringparameters(freq=0.0, brho=5.0035024517162014, energy=1.5e9)
 
 special_pvs = {
     "bpm_pv": "MDIZ2T5G",

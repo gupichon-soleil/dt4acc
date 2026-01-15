@@ -188,15 +188,15 @@ def create_bpm_config():
        Discuss how x_scale and y_scale should be handled.
 
        Rationale: bluesky/ophyd considers the transformation from raw data to
-                  physics data as an inverse operation. Thus standard operation
+                  r1 data as an inverse operation. Thus standard operation
                   would be for the forward operation:
 
                   ..math::
 
-                       raw_value = scale $\cdot$ physics_value + offset
+                       raw_value = scale $\cdot$ r1_value + offset
 
                   BESSY II standard approach is to use the equation above as
-                  a mapping from raw_value to physics_value.
+                  a mapping from raw_value to r1_value.
     '''
 
     bpm_conf_docs = get_data_file("bpm_config")  # default → bpm_config.json

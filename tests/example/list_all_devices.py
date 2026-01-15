@@ -94,7 +94,7 @@ def categorize_devices(devices: List[str]) -> Dict[str, List[str]]:
             categories['BPM'].append(device)
         elif 'cavity' in device_name:
             categories['Cavities'].append(device)
-        elif 'twiss_orbit' in device_name:
+        elif 'sofb-01' in device_name:
             categories['Twiss/Orbit'].append(device)
         elif 'master_clock' in device_name:
             categories['Master Clock'].append(device)

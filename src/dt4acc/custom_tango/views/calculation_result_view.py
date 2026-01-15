@@ -83,13 +83,13 @@ class CalculationResultView:
         pass
 
     async def push_orbit(self, orbit_result: Orbit):
-        # If prefix is PHYSICS/MAXIV, use it directly, otherwise use the registered name
+        # If prefix is R1/MAXIV, use it directly, otherwise use the registered name
         if self.prefix and "/" in self.prefix:
-            # Prefix is like "PHYSICS/MAXIV", construct device name
-            device_name = f"{self.prefix}/TWISS_ORBIT"
+            # Prefix is like "R1/MAXIV", construct device name
+            device_name = f"{self.prefix}/SOFB-01"
         else:
             # Use the standard registered device name
-            device_name = "PHYSICS/MAXIV/TWISS_ORBIT"
+            device_name = "R1/CTL/SOFB-01"
 
         try:
             await update_orbit_pv(device_name, orbit_result)
@@ -101,9 +101,9 @@ class CalculationResultView:
 
     async def push_twiss(self, twiss_result: TwissWithAggregatedKValues):
         if self.prefix and "/" in self.prefix:
-            device_name = f"{self.prefix}/TWISS_ORBIT"
+            device_name = f"{self.prefix}/SOFB-01"
         else:
-            device_name = "PHYSICS/MAXIV/TWISS_ORBIT"
+            device_name = "R1/CTL/SOFB-01"
 
         if twiss_result is None:
             return

@@ -577,7 +577,7 @@ def tango_get_running_devices_categorized(server_pattern: str = "SimpleTangoServ
                 categories['Magnets'].append(device)
             elif 'power_converter_' in device_name:
                 categories['Power Converters'].append(device)
-            elif 'twiss_orbit' in device_name:
+            elif 'sofb-01' in device_name:
                 categories['Twiss/Orbit'].append(device)
             elif 'bpm' in device_name:
                 categories['BPM'].append(device)

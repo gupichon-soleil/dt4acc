@@ -15,8 +15,8 @@ logger = get_logger()
 # Hard safety gate: only allow pushes to virtual devices from virtual_devices.py
 # ---------------------------------------------------------------------
 _ALLOWED_VIRTUAL_DEVICES = {
-    "PHYSICS/MAXIV/TWISS_ORBIT",
-    "PHYSICS/MAXIV/TUNE",
+    "R1/CTL/SOFB-01",
+    "R1/DIA/TUMON-01",
 }
 
 
@@ -24,12 +24,10 @@ def _virtual_device_name(prefix: str | None, suffix: str) -> str:
     """
     Build a Tango device name for our virtual devices only.
     - If prefix contains "/", it is assumed to be a server prefix and we build "<prefix>/<suffix>"
-    - Otherwise we fall back to fixed "PHYSICS/MAXIV/<suffix>"
+    - Otherwise we fall back to fixed "R1/MAXIV/<suffix>"
     """
-    if prefix and "/" in prefix:
-        dev = f"{prefix}/{suffix}"
-    else:
-        dev = f"PHYSICS/MAXIV/{suffix}"
+    dev = f"{prefix}/{suffix}"
+
 
     if dev not in _ALLOWED_VIRTUAL_DEVICES:
         raise RuntimeError(f"Refusing to push to non-virtual device: {dev}")
@@ -75,7 +73,7 @@ class OrbitView(ViewInterface):
         x_payload = _to_py_float_list(data.loc[:, "x"].values)
         y_payload = _to_py_float_list(data.loc[:, "y"].values)
 
-        dev_name = _virtual_device_name(self.prefix, "TWISS_ORBIT")
+        dev_name = _virtual_device_name("R1/CTL", "SOFB-01")
         dev = DeviceProxy(dev_name)
 
         loop = asyncio.get_running_loop()
@@ -105,7 +103,7 @@ class TwissView(ViewInterface):
         beta_y = _to_py_float_list(twiss_result.y.beta)
         nu_y = _to_py_float_list(twiss_result.y.nu)
 
-        dev_name = _virtual_device_name(self.prefix, "TWISS_ORBIT")
+        dev_name = _virtual_device_name("R1/CTL", "SOFB-01")
         dev = DeviceProxy(dev_name)
 
         loop = asyncio.get_running_loop()
@@ -136,7 +134,7 @@ class TuneView(ViewInterface):
 
         tune_x += float(np.random.uniform(-1e-12, 1e-12))
         tune_y += float(np.random.uniform(-1e-12, 1e-12))
-        dev_name = _virtual_device_name(self.prefix, "TUNE")
+        dev_name = _virtual_device_name("R1/DIA", "TUMON-01")
         dev = DeviceProxy(dev_name)
 
         loop = asyncio.get_running_loop()

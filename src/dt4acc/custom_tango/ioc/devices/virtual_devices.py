@@ -15,7 +15,7 @@ These devices:
 
   • Do NOT use Tango DB properties.
   • Use only their Tango device name.
-  • Are registered under fixed virtual servers (PHYSICS/MAXIV, RF/MAXIV).
+  • Are registered under fixed virtual servers (R1/MAXIV, RF/MAXIV).
   • Use dt4acc update_manager.peek_engine for all data.
 
 """
@@ -204,7 +204,7 @@ class BPMManagerDevice(Device, AsyncMixin):
     Virtual BPM aggregator:
 
         Tango device: MAXIV/BPM/MANAGER
-        Server:       PHYSICS/MAXIV
+        Server:       R1/MAXIV
 
     Provides:
         bpm_names[]
@@ -265,7 +265,7 @@ class TuneDevice(Device):
     """
     Virtual tune provider:
 
-        MAXIV/PHYSICS/TUNE
+        R1/DIA/TUMON-01
     """
 
     def init_device(self):
@@ -275,10 +275,10 @@ class TuneDevice(Device):
         try:
             update_manager = get_update_manager()
             self.tune_x = float(
-                update_manager.peek_engine(LatticeElementPropertyID("TUNE", "x"))
+                update_manager.peek_engine(LatticeElementPropertyID("TUMON-01", "x"))
             )
             self.tune_y = float(
-                update_manager.peek_engine(LatticeElementPropertyID("TUNE", "y"))
+                update_manager.peek_engine(LatticeElementPropertyID("TUMON-01", "y"))
             )
         except Exception:
             self.tune_x = 0.0
@@ -311,7 +311,7 @@ class OtherPVsDevice(Device):
     """
     Virtual provider for miscellaneous global PVs:
 
-        MAXIV/PHYSICS/OTHER_PVS
+        MAXIV/R1/OTHER_PVS
     """
 
     def init_device(self):
