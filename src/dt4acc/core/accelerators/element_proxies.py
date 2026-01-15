@@ -1,3 +1,4 @@
+import copy
 from typing import Tuple
 
 import numpy as np
@@ -42,7 +43,7 @@ def estimate_shift(element, eps=1e-8):
 
 
 def manipulate_kick(
-    kick_angles: Tuple[float, float], kick_x=None, kick_y=None
+        kick_angles: Tuple[float, float], kick_x=None, kick_y=None
 ) -> Tuple[float, float]:
     kick_angles = kick_angles.copy()
     if kick_x is not None:
@@ -50,6 +51,48 @@ def manipulate_kick(
     if kick_y is not None:
         kick_angles[1] = kick_y
     return kick_angles
+
+
+_harmonic_number = dict(quadrupole=2, sextupole=3)
+
+
+# example harmonic lookup you already have
+# _harmonic_number = {"quadrupole": 2, "sextupole": 3, ...}
+
+def manipulate_polynom_b(PolynomB, harmonics):
+    """
+    PolynomB: array-like (numpy ndarray or list) of polynom coefficients
+    harmonics: mapping like {"set_normal_quadrupole": value, ...}
+    """
+    p = copy.copy(PolynomB)
+
+    for name, v in harmonics.items():  # <- iterate items, not keys
+        # defensive parsing: expect "set_normal_TYPE"
+        parts = name.split("_", 2)
+        if len(parts) != 3:
+            raise ValueError(f"Unexpected harmonic key '{name}'. Expected form 'set_normal_<type>'")
+
+        prefix, normal_or_skew, type_ = parts
+        if prefix != "set":
+            raise ValueError(f"Unexpected prefix in harmonic key '{name}' (expected 'set')")
+
+        # currently you said you only use 'normal' (not 'skew')
+        if normal_or_skew != "normal":
+            raise ValueError(f"Unsupported harmonic kind '{normal_or_skew}' in key '{name}'")
+
+        # map 'type_' (e.g. 'quadrupole') -> harmonic index
+        try:
+            n = _harmonic_number[type_] - 1
+        except KeyError:
+            raise KeyError(f"Unknown harmonic type '{type_}' in key '{name}'")
+
+        if n < 0:
+            raise ValueError(f"Invalid harmonic index {n} for key '{name}'")
+
+        # assign: p may be numpy array or list
+        p[n] = v
+
+    return p
 
 
 class ElementProxy(ElementInterface):
@@ -147,6 +190,9 @@ class ElementProxy(ElementInterface):
                 raise NotImplementedError(
                     f"Don't know how to set main strength for element {element_type}"
                 )
+        # todo: rename these properties to nornmal_quadrupole_component ...
+        elif method_name in ["set_normal_quadrupole", "set_normal_sextupole"]:
+            element.update(PolynomB=manipulate_polynom_b(element.PolynomB, harmonics={method_name: value}))
         elif method_name == "set_freq":
             element.update(Frequency=value * 1000)
         elif method_name in ["set_rdbk", "set_K"]:
@@ -206,9 +252,6 @@ class ElementProxy(ElementInterface):
         except KeyError as ke:
             raise AssertionError(f"Did not expect kick {property_id}")
         return element.KickAngle[idx]
-
-
-
 
     def peek(self, property_id: str) -> float:
         if property_id in ["K", "H", "main_strength"]:

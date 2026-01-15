@@ -15,8 +15,8 @@ logger = get_logger()
 # Hard safety gate: only allow pushes to virtual devices from virtual_devices.py
 # ---------------------------------------------------------------------
 _ALLOWED_VIRTUAL_DEVICES = {
-    "PHYSICS/SOLEIL/TWISS_ORBIT",
-    "PHYSICS/SOLEIL/TUNE",
+    "PHYSICS/MAXIV/TWISS_ORBIT",
+    "PHYSICS/MAXIV/TUNE",
 }
 
 
@@ -24,12 +24,12 @@ def _virtual_device_name(prefix: str | None, suffix: str) -> str:
     """
     Build a Tango device name for our virtual devices only.
     - If prefix contains "/", it is assumed to be a server prefix and we build "<prefix>/<suffix>"
-    - Otherwise we fall back to fixed "PHYSICS/SOLEIL/<suffix>"
+    - Otherwise we fall back to fixed "PHYSICS/MAXIV/<suffix>"
     """
     if prefix and "/" in prefix:
         dev = f"{prefix}/{suffix}"
     else:
-        dev = f"PHYSICS/SOLEIL/{suffix}"
+        dev = f"PHYSICS/MAXIV/{suffix}"
 
     if dev not in _ALLOWED_VIRTUAL_DEVICES:
         raise RuntimeError(f"Refusing to push to non-virtual device: {dev}")

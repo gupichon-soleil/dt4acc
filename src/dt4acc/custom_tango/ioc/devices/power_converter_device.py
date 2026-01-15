@@ -14,13 +14,13 @@ logger = get_logger()
 def split_name(name: str):
     parts = name.split("/")
     if len(parts) != 3:
-        raise DevFailed(f"Invalid Soleil Tango PC name '{name}'")
+        raise DevFailed(f"Invalid Maxiv Tango PC name '{name}'")
     return parts[0], parts[1], parts[2]
 
 
 class PowerConverterDevice(Device):
     """
-    FINAL, SOLEIL-CORRECT VERSION.
+    FINAL, MAXIV-CORRECT VERSION.
 
     Tango name e.g.:
         AN10-AR/EM/SCF.11-pc

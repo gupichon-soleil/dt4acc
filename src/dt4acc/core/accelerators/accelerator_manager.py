@@ -12,7 +12,7 @@ from ..views.shared_view import get_view_instance
 logger = get_logger()
 
 
-data_file = Path.home() / "Documents" / "dt4acc_soleil_twin_data" / "SOLEIL_II_V3631_sym1_V001_database.m"
+data_file = Path.home() / "Documents" / "dt4acc_maxiv_twin_data" / "R1_lat_indexed.json"
 
 class AcceleratorManager:
     """
@@ -64,7 +64,7 @@ class AcceleratorManager:
             #     if new_elem is not None:
             #         converted_ring.append(new_elem)
 
-            acc_model = at.load_m(bessyii_json_file)
+            acc_model = at.load_json(bessyii_json_file)
             print("Loaded ring with", len(acc_model), "elements.")
             # acc_model = at.load_json(ring_lattice)
             # Initialize the accelerator with required components

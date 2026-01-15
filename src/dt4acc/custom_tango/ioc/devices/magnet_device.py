@@ -12,16 +12,16 @@ logger = get_logger()
 
 
 def split_name(name: str):
-    """Split Soleil Tango device name 'AN10-AR/EM/SCF.11'."""
+    """Split Maxiv Tango device name 'AN10-AR/EM/SCF.11'."""
     parts = name.split("/")
     if len(parts) != 3:
-        raise DevFailed(f"Invalid Soleil magnet name '{name}'")
+        raise DevFailed(f"Invalid Maxiv magnet name '{name}'")
     return parts[0], parts[1], parts[2]
 
 
 class MagnetDevice(Device):
     """
-    FINAL, SOLEIL-CORRECT VERSION.
+    FINAL, MAXIV-CORRECT VERSION.
 
     Tango device name IS the lattice name:
         AN10-AR/EM/SCF.11
@@ -94,7 +94,7 @@ class MagnetDevice(Device):
     def magnetic_strength(self, value):
         value = float(value)
         self._magnetic_strength = value
-        pc = self.pc_name or f"{self.magnet_name}-pc"     # default Soleil rule
+        pc = self.pc_name or f"{self.magnet_name}-pc"     # default Maxiv rule
         self._async(handle_device_update(pc, "set_current", value))
         self._magnetic_strength_readback = value
 

@@ -1,5 +1,5 @@
 """
-SOLEIL-CORRECT VIRTUAL DEVICES
+MAXIV-CORRECT VIRTUAL DEVICES
 ==============================
 
 This file contains ALL virtual Tango devices used by dt4acc:
@@ -15,7 +15,7 @@ These devices:
 
   • Do NOT use Tango DB properties.
   • Use only their Tango device name.
-  • Are registered under fixed virtual servers (PHYSICS/SOLEIL, RF/SOLEIL).
+  • Are registered under fixed virtual servers (PHYSICS/MAXIV, RF/MAXIV).
   • Use dt4acc update_manager.peek_engine for all data.
 
 """
@@ -203,8 +203,8 @@ class BPMManagerDevice(Device, AsyncMixin):
     """
     Virtual BPM aggregator:
 
-        Tango device: SOLEIL/BPM/MANAGER
-        Server:       PHYSICS/SOLEIL
+        Tango device: MAXIV/BPM/MANAGER
+        Server:       PHYSICS/MAXIV
 
     Provides:
         bpm_names[]
@@ -265,7 +265,7 @@ class TuneDevice(Device):
     """
     Virtual tune provider:
 
-        SOLEIL/PHYSICS/TUNE
+        MAXIV/PHYSICS/TUNE
     """
 
     def init_device(self):
@@ -311,7 +311,7 @@ class OtherPVsDevice(Device):
     """
     Virtual provider for miscellaneous global PVs:
 
-        SOLEIL/PHYSICS/OTHER_PVS
+        MAXIV/PHYSICS/OTHER_PVS
     """
 
     def init_device(self):
@@ -361,7 +361,7 @@ class MasterClockDevice(Device):
     """
     Virtual RF master clock device:
 
-        SOLEIL/RF/MASTER_CLOCK
+        MAXIV/RF/MASTER_CLOCK
     """
 
     def init_device(self):
@@ -401,7 +401,7 @@ class CavityDevice(Device):
     """
     Virtual cavity device template.
 
-        Tango name: SOLEIL/RF/<cavity_name>
+        Tango name: MAXIV/RF/<cavity_name>
     """
 
     name = device_property(dtype=str, default_value="UNKNOWN")

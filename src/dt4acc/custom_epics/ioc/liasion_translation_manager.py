@@ -1,6 +1,8 @@
-from typing import Dict, Sequence, Mapping
 import logging
+from typing import Dict, Sequence, Mapping
 
+from bact_twin_architecture.bl.maxiv_yellow_pages import YellowPages, soleil_yellow_pages as bessyii_yellow_pages
+from bact_twin_architecture.data_model.conversion_info import CurvePoint
 from bact_twin_architecture.data_model.identifiers import (
     LatticeElementPropertyID,
     DevicePropertyID,
@@ -11,12 +13,11 @@ from bact_twin_architecture.interfaces.state_conversion import StateConversion
 from bact_twin_architecture.interfaces.translator_service import TranslatorServiceBase
 from bact_twin_architecture.utils.unit_conversion import (
     LinearUnitConversion,
-    EnergyIndependentLinearUnitConversion,
+    EnergyIndependentLinearUnitConversion, EnergyIndependentCurveUnitConversion,
 )
-from bact_twin_architecture.bl.soleil_yellow_pages import YellowPages, soleil_yellow_pages as bessyii_yellow_pages
 
-from ..data.querries import get_magnets
 from ..data.constants import ring_parameters, cavity_names
+from ..data.querries import get_magnets
 from ...core.model.elementmodel import MagnetElementSetup
 
 logger = logging.getLogger("dt4acc")
@@ -24,9 +25,9 @@ logger = logging.getLogger("dt4acc")
 
 class LiaisonManager(LiaisonManagerBase):
     def __init__(
-        self,
-        forward_lut: Mapping[LatticeElementPropertyID, Sequence[DevicePropertyID]],
-        inverse_lut: Mapping[DevicePropertyID, Sequence[LatticeElementPropertyID]],
+            self,
+            forward_lut: Mapping[LatticeElementPropertyID, Sequence[DevicePropertyID]],
+            inverse_lut: Mapping[DevicePropertyID, Sequence[LatticeElementPropertyID]],
     ):
         self.forward_lut = forward_lut
         self.inverse_lut = inverse_lut
@@ -67,7 +68,7 @@ class TranslatorService(TranslatorServiceBase):
             key: to
             for key, to in self.lut.items()
             if id_.lattice_property_id.element_name
-            == key.lattice_property_id.element_name
+               == key.lattice_property_id.element_name
         }
 
     def objects_for_device(self, id_: ConversionID):
@@ -86,7 +87,10 @@ def remove_id(d: Dict) -> Dict:
 
 
 def magnet_infos_from_db() -> Sequence[MagnetElementSetup]:
-    return [MagnetElementSetup(**remove_id(info)) for info in get_magnets()]
+    try:
+        return [MagnetElementSetup(**remove_id(info)) for info in get_magnets()]
+    except Exception as e:
+        logger.warning(f"Error in updating element  with property_name: {e}")
 
 
 def element_method(element_name: str, yp: YellowPages):
@@ -128,7 +132,7 @@ def extract_host_element_name(element_name: str, yp: YellowPages) -> str:
 
 
 def construct_energy_independent_linear_conversion(
-    slope: float,
+        slope: float,
 ) -> EnergyIndependentLinearUnitConversion:
     if slope is None:
         raise AssertionError("Refusing creating linear unit conversion without slope")
@@ -138,7 +142,7 @@ def construct_energy_independent_linear_conversion(
 
 
 def build_managers(
-    yp: YellowPages = bessyii_yellow_pages(),
+        yp: YellowPages = bessyii_yellow_pages(),
 ) -> (LiaisonManagerBase, TranslatorServiceBase):
     """A first poor mans implementation of liasion manager and Translation service for BessyII
 
@@ -285,12 +289,106 @@ def build_managers(
             )
         }
     )
+    # ---- Add multipole harmonic/curve mappings expanded per-submagnet UUID ----
+    infos_d = {entry.name: entry for entry in infos}
 
+    # We'll build two structures:
+    #  - d: mapping DevicePropertyID -> list of LatticeElementPropertyID (inverse_lut entries)
+    #  - lut_d: mapping ConversionID -> EnergyIndependentCurveUnitConversion (translator_lut entries)
+    d = {}
+    lut_d = {}
+
+    for pc_name, mag_names in power_converter_feeds.items():
+        # skip steerer pcs as before
+        if pc_name in steerer_pc_names:
+            continue
+
+        for magnet_name in mag_names:
+            # get the db info for this magnet
+            if magnet_name not in infos_d:
+                continue
+            magnet_info = infos_d[magnet_name]
+
+            # determine target element names to map to: use uuids if present, otherwise fallback to magnet_name
+            target_element_names = []
+            # support both 'uuid' singular and 'uuids' list
+            if getattr(magnet_info, "uuids", None): # maxiv style
+                target_element_names = list(magnet_info.uuids)
+            elif getattr(magnet_info, "uuid", None): #soleil style
+                target_element_names = [magnet_info.uuid]
+            else:
+                target_element_names = [magnet_name]
+
+            # for each harmonic curve in this magnet, create one lattice property per target element name
+            for hc in magnet_info.curves:
+                lattice_props = [
+                    LatticeElementPropertyID(element_name=target_name, property=hc.harmonic.as_name())
+                    for target_name in target_element_names
+                ]
+
+                # extend device -> lattice mapping (accumulate across magnets/harmonics)
+                dev_key = DevicePropertyID(device_name=pc_name, property="set_current")
+                d.setdefault(dev_key, []).extend(lattice_props)
+
+                # create conversions for each lattice prop (indexed by the lattice prop element name)
+                for target_name in target_element_names:
+                    conv_id = ConversionID(
+                        lattice_property_id=LatticeElementPropertyID(element_name=target_name, property=hc.harmonic.as_name()),
+                        device_property_id=DevicePropertyID(device_name=pc_name, property="set_current"),
+                    )
+
+                    lut_d[conv_id] = EnergyIndependentCurveUnitConversion(
+                        fwd_points=[CurvePoint(indep=c.dep, dep=c.indep) for c in hc.curve],
+                        bwd_points=hc.curve,
+                        brho=ring_parameters.brho,
+                        flip_dep_sign=True,
+                    )
+
+    # convert lists to tuples to match the rest of the code's expectations
+    for k, v in list(d.items()):
+        d[k] = tuple(v)
+
+    # merge into the global lookups
+    inverse_lut.update(d)
+    translator_lut = lut_d
+    del d, lut_d
+
+    # ---- Add multipole PolynomB (array) mapping: use index 1 ----
+    # Some LatticeElementPropertyID implementations support an `index` argument.
+    # If not, fall back to using property name "PolynomB[1]".
+    # infos_d = {entry.name: entry for entry in infos}
+    #
+    # d = {}
+    # lut_d = {}
+    # for pc_name, mag_names in power_converter_feeds.items():
+    #     for magnet_name in mag_names:
+    #         harmonic_curves = infos_d[magnet_name]
+    #         d[DevicePropertyID(device_name=pc_name, property="set_current")] = [
+    #             LatticeElementPropertyID(element_name=magnet_name, property=hc.harmonic.as_name())
+    #             for hc in harmonic_curves.curves]
+    #         for hc in harmonic_curves.curves:
+    #             lut_d[
+    #                 ConversionID(
+    #                     lattice_property_id=LatticeElementPropertyID(element_name=magnet_name,
+    #                                                                  property=hc.harmonic.as_name()),
+    #                     device_property_id=DevicePropertyID(device_name=pc_name, property="set_current")
+    #                 )
+    #             ] = EnergyIndependentCurveUnitConversion(
+    #                 fwd_points=[CurvePoint(indep=c.dep, dep=c.indep) for c in hc.curve],
+    #                 bwd_points=hc.curve,
+    #                 # Todo: revisit to adjust it for the machine
+    #                 brho=ring_parameters.brho,
+    #                 flip_dep_sign=True
+    #             )
+    #
+    # inverse_lut.update(d)
+    # translator_lut = lut_d
+    # del d, lut_d
     forward_lut = None
     lm = LiaisonManager(forward_lut=forward_lut, inverse_lut=inverse_lut)
 
     # start to build it for the magnets ... power converter feed
-    translator_lut = {
+    translator_lut.update({
         ConversionID(
             LatticeElementPropertyID(
                 element_name=extract_host_element_name(info.name, yp=yp),
@@ -299,9 +397,9 @@ def build_managers(
             DevicePropertyID(device_name=info.pc, property="set_current"),
         ):
         # todo: check for the correct conversion
-        construct_energy_independent_linear_conversion(slope=info.magnetic_strength)
-        for info in infos
-    }
+            construct_energy_independent_linear_conversion(slope=info.magnetic_strength)
+        for info in infos if info.name not in yp.multipole_names()
+    })
     # add look up for value using main strength for quadrupoles and sextupoles
     translator_lut.update(
         {
@@ -313,9 +411,9 @@ def build_managers(
                 DevicePropertyID(device_name=info.pc, property="set_current"),
             ):
             # todo: check for the correct conversion
-            construct_energy_independent_linear_conversion(slope=info.magnetic_strength)
+                construct_energy_independent_linear_conversion(slope=info.magnetic_strength)
             for info in infos
-            if info.type in ["Sextupole", "Quadrupole"]
+            if info.type in ["Sextupole", "Quadrupole", "Multipole"]
         }
     )
 

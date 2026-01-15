@@ -19,7 +19,7 @@ def _split_domain_family_member(device_name: str):
     """AN10-AR/EM/SCF.11 -> ('AN10-AR', 'EM', 'SCF.11')"""
     parts = device_name.split("/")
     if len(parts) != 3:
-        raise ValueError(f"Invalid Soleil device name: {device_name}")
+        raise ValueError(f"Invalid Maxiv device name: {device_name}")
     return parts[0], parts[1], parts[2]
 
 
@@ -55,9 +55,9 @@ def _register_dservers(db: Database, servers: set[tuple[str, str]]):
 
 def register_all_devices():
     """
-    Register ALL Soleil devices in the Tango DB.
+    Register ALL Maxiv devices in the Tango DB.
 
-    - Device *names* are the Soleil-style names (AN10-AR/EM/SCF.11, ...).
+    - Device *names* are the Maxiv-style names (AN10-AR/EM/SCF.11, ...).
     - For each device name:
         domain  -> server_name
         family  -> instance_name
@@ -70,7 +70,7 @@ def register_all_devices():
     db = Database()
     unique_servers: set[tuple[str, str]] = set()
 
-    logger.info("📝 Registering ALL Soleil devices into Tango DB...")
+    logger.info("📝 Registering ALL Maxiv devices into Tango DB...")
 
     # ------------------------------------------------------------
     # 1) Magnets & power converters
@@ -78,7 +78,7 @@ def register_all_devices():
     for pc_name in get_unique_power_converters():
         magnets = get_magnets_per_power_converters(pc_name)
 
-        # Power converter name should already be Soleil-like, e.g. AN10-AR/EM/SCF.11-pc
+        # Power converter name should already be Maxiv-like, e.g. AN10-AR/EM/SCF.11-pc
         pc_device_name = pc_name
 
         # register PC first
@@ -124,7 +124,7 @@ def register_all_devices():
     # ------------------------------------------------------------
 
     # Twiss + orbit + BPM combined device
-    twiss_name = "PHYSICS/SOLEIL/TWISS_ORBIT"
+    twiss_name = "PHYSICS/MAXIV/TWISS_ORBIT"
     try:
         domain, family, _ = _split_domain_family_member(twiss_name)
         server_name = domain
@@ -142,7 +142,7 @@ def register_all_devices():
         logger.error(f"❌ Failed to register TwissOrbitDevice: {e}")
 
     # Master clock
-    mc_name = "PHYSICS/SOLEIL/MASTER_CLOCK"
+    mc_name = "PHYSICS/MAXIV/MASTER_CLOCK"
     try:
         domain, family, _ = _split_domain_family_member(mc_name)
         server_name = domain
@@ -160,7 +160,7 @@ def register_all_devices():
         logger.error(f"❌ Failed to register MasterClockDevice: {e}")
 
     # OtherPVs
-    other_name = "PHYSICS/SOLEIL/OTHERS"
+    other_name = "PHYSICS/MAXIV/OTHERS"
     try:
         domain, family, _ = _split_domain_family_member(other_name)
         server_name = domain
@@ -178,7 +178,7 @@ def register_all_devices():
         logger.error(f"❌ Failed to register OtherPVsDevice: {e}")
 
     # Tune device
-    tune_name = "PHYSICS/SOLEIL/TUNE"
+    tune_name = "PHYSICS/MAXIV/TUNE"
     try:
         domain, family, _ = _split_domain_family_member(tune_name)
         server_name = domain
@@ -196,7 +196,7 @@ def register_all_devices():
         logger.error(f"❌ Failed to register TuneDevice: {e}")
 
     # BPM Manager device
-    bpm_manager_name = "PHYSICS/SOLEIL/BPM_MANAGER"
+    bpm_manager_name = "PHYSICS/MAXIV/BPM_MANAGER"
     try:
         domain, family, _ = _split_domain_family_member(bpm_manager_name)
         server_name = domain
@@ -213,9 +213,9 @@ def register_all_devices():
     except Exception as e:
         logger.error(f" Failed to register BPMManagerDevice: {e}")
 
-    # Cavities: SOLEIL/RF/CAVH1T8R, etc.
+    # Cavities: MAXIV/RF/CAVH1T8R, etc.
     for cav in cavity_names:
-        cav_name = f"SOLEIL/RF/{cav}"
+        cav_name = f"MAXIV/RF/{cav}"
         try:
             domain, family, _ = _split_domain_family_member(cav_name)
             server_name = domain
