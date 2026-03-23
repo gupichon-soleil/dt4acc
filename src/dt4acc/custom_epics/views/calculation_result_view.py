@@ -12,14 +12,14 @@ Todo:
 """
 import asyncio
 
-import numpy as np
+from p4p import Value, Type
 
 from ..utils.context_proxy import ContextProxy
+from ..views.create_or_update_pv import update_or_create_pv
 from ...core.model.element_upate import ElementUpdate
 from ...core.model.orbit import Orbit
 from ...core.model.twiss import TwissWithAggregatedKValues
 from ...core.utils.logger import get_logger
-from ..views.create_or_update_pv import update_or_create_pv
 
 logger = get_logger()
 
@@ -48,7 +48,7 @@ async def update_twiss_pv(pv_name, twiss_result):
         await ctx.put(f"{pv_name}:x:alpha", twiss_result.x.alpha)
         await ctx.put(f"{pv_name}:x:beta", twiss_result.x.beta)
         await ctx.put(f"{pv_name}:x:nu", twiss_result.x.nu)
-        await ctx.put(f"{pv_name}:y:tune", tune_y )
+        await ctx.put(f"{pv_name}:y:tune", tune_y)
         await ctx.put(f"{pv_name}:y:alpha", twiss_result.y.alpha)
         await ctx.put(f"{pv_name}:y:beta", twiss_result.y.beta)
         await ctx.put(f"{pv_name}:y:nu", twiss_result.y.nu)
@@ -62,6 +62,30 @@ async def update_twiss_pv(pv_name, twiss_result):
         await ctx.put([k.pv_name for k in twiss_result.main_values], [k.value for k in twiss_result.main_values])
     except Exception as e:
         logger.error(f"Failed to update or create magnet_strength PV {pv_name}: {e}")
+
+
+orbit_type = Type([
+    ("x", "ad"),  # array of doubles
+    ("y", "ad"),  # array of doubles
+    ("names", "as"),  # array of strings
+    ("found", "?"),  # boolean
+    ("x0", "ad"),  # array of doubles
+])
+
+
+async def update_orbit_object(pv_name, orbit_result):
+    orbit_value = Value(orbit_type, {
+        "x": orbit_result.x,
+        "y": orbit_result.y,
+        "names": orbit_result.names,
+        "found": orbit_result.found,
+        "x0": orbit_result.x0,
+    })
+    try:
+        await ctx.put(pv_name, orbit_value)
+    except Exception as e:
+        logger.error(f"Failed to update PV {pv_name}: {e}")
+        raise
 
 
 class CalculationResultView:
@@ -88,6 +112,7 @@ class CalculationResultView:
 
         # Use the new function to update the structured Orbit PV
         try:
+            await update_orbit_object(f"{self.prefix}:orbit", orbit_result)
             await update_orbit_pv(pv_name, orbit_result)
         except Exception as exc:
             logger.warning('Orbit view pushing failed: %s', exc)
