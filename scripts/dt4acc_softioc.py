@@ -10,7 +10,7 @@ from dt4acc.custom_epics.ioc.orbit_pva import OrbitTwinServer
 if __name__ == "__main__":
     prefix = os.environ.get("DT4ACC_PREFIX", getpass.getuser())
 
-    orbit_server = OrbitTwinServer(prefix + ":orbit")
+    orbit_server = OrbitTwinServer(prefix + ":ORBITCC:rdBpm")
     orbit_server.start()
 
     softioc_main()

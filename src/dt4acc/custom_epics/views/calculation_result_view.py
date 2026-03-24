@@ -12,6 +12,7 @@ Todo:
 """
 import asyncio
 
+import time
 from p4p import Value, Type
 
 from ..utils.context_proxy import ContextProxy
@@ -64,29 +65,75 @@ async def update_twiss_pv(pv_name, twiss_result):
         logger.error(f"Failed to update or create magnet_strength PV {pv_name}: {e}")
 
 
-orbit_type = Type([
-    ("x", "ad"),  # array of doubles
-    ("y", "ad"),  # array of doubles
-    ("names", "as"),  # array of strings
-    ("found", "?"),  # boolean
-    ("x0", "ad"),  # array of doubles
-])
+orbit_type = Type(
+    id="epics:nt/NTTable:1.0",
+    spec=[
+        (
+            "value",
+            ("S", None, [
+                ("A",         "ad"),
+                ("B",         "ad"),
+                ("BPM",       "as"),
+                ("C",         "ad"),
+                ("D",         "ad"),
+                ("X",         "ad"),
+                ("Y",         "ad"),
+            ]),
+        ),
+        (
+            "alarm",
+            ("S", "alarm_t", [
+                ("severity", "i"),
+                ("status",   "i"),
+                ("message",  "s"),
+            ]),
+        ),
+        (
+            "timeStamp",
+            ("S", "time_t", [
+                ("secondsPastEpoch", "l"),
+                ("nanoseconds",      "i"),
+                ("userTag",          "i"),
+            ]),
+        ),
+    ],
+)
 
 
 async def update_orbit_object(pv_name, orbit_result):
+    # Filter to only BPM entries
+    bpm_mask = [n.startswith("BPM") for n in orbit_result.names]
+    x = [v for v, keep in zip(orbit_result.x,  bpm_mask) if keep]
+    y = [v for v, keep in zip(orbit_result.y,  bpm_mask) if keep]
+    names = [n for n, keep in zip(orbit_result.names, bpm_mask) if keep]
+
+    now = time.time()
     orbit_value = Value(orbit_type, {
-        "x": orbit_result.x,
-        "y": orbit_result.y,
-        "names": orbit_result.names,
-        "found": orbit_result.found,
-        "x0": orbit_result.x0,
+        "value": {
+            "A":   [v * 0.95 for v in x],
+            "B":   [v * 0.90 for v in x],
+            "BPM": names,
+            "C":   [v * 0.85 for v in x],
+            "D":   [v * 0.80 for v in x],
+            "X":   x,
+            "Y":   y,
+        },
+        "timeStamp": {
+            "secondsPastEpoch": int(now),
+            "nanoseconds":      int((now % 1) * 1e9),
+            "userTag":          0,
+        },
+        "alarm": {
+            "severity": 0,
+            "status": 0,
+            "message": "",
+        },
     })
     try:
         await ctx.put(pv_name, orbit_value)
     except Exception as e:
         logger.error(f"Failed to update PV {pv_name}: {e}")
         raise
-
 
 class CalculationResultView:
     def __init__(self, *, prefix):
@@ -112,7 +159,7 @@ class CalculationResultView:
 
         # Use the new function to update the structured Orbit PV
         try:
-            await update_orbit_object(f"{self.prefix}:orbit", orbit_result)
+            await update_orbit_object(f"{self.prefix}:ORBITCC:rdBpm", orbit_result)
             await update_orbit_pv(pv_name, orbit_result)
         except Exception as exc:
             logger.warning('Orbit view pushing failed: %s', exc)

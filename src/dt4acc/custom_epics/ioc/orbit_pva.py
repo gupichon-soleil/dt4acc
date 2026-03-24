@@ -3,43 +3,69 @@ from __future__ import annotations
 import getpass
 import os
 import threading
+import time
 from typing import Any, Dict, List
 
 from p4p import Type, Value
 from p4p.server import Server
 from p4p.server.thread import SharedPV
 
-orbit_type = Type([
-    ("x", "ad"),  # array of doubles
-    ("y", "ad"),  # array of doubles
-    ("names", "as"),  # array of strings
-    ("found", "?"),  # boolean
-    ("x0", "ad"),  # array of doubles
-])
+orbit_type = Type(
+    id="epics:nt/NTTable:1.0",
+    spec=[
+        (
+            "value",
+            ("S", None, [
+                ("A",         "ad"),
+                ("B",         "ad"),
+                ("BPM",       "as"),
+                ("C",         "ad"),
+                ("D",         "ad"),
+                ("X",         "ad"),
+                ("Y",         "ad"),
+            ]),
+        ),
+        (
+            "alarm",
+            ("S", "alarm_t", [
+                ("severity", "i"),
+                ("status", "i"),
+                ("message", "s"),
+            ]),
+        ),
+        (
+            "timeStamp",
+            ("S", "time_t", [
+                ("secondsPastEpoch", "l"),
+                ("nanoseconds",      "i"),
+                ("userTag",          "i"),
+            ]),
+        ),
+    ],
+)
 
 initial_data = {
-    "x": [],
-    "y": [],
-    "names": [],
-    "found": False,
-    "x0": [],
+    "value": {
+        "A":         [],
+        "B":         [],
+        "BPM":       [],
+        "C":         [],
+        "D":         [],
+        "X":         [],
+        "Y":         [],
+    },
 }
 
 
 class OrbitTwinServer:
-    def __init__(self, pv_name: str = ":orbit"):
+    def __init__(self, pv_name: str = "ORBITCC:rdBpm"):
         self.pv_name = pv_name
         self.pv = SharedPV(initial=Value(orbit_type, initial_data))
 
         @self.pv.put
         def _handle_put(pv, op):
-            # Client put payload as a p4p.Value
             new_value = op.value()
-
-            # Publish the new value to all monitors
             pv.post(new_value)
-
-            # Complete the put request successfully
             op.done()
 
         self._thread: threading.Thread | None = None
@@ -56,13 +82,32 @@ class OrbitTwinServer:
         self._thread.start()
 
     def push(self, *, x: List[float], y: List[float], names: List[str], found: bool, x0: List[float]) -> None:
-        """Publish a full orbit update from the server side."""
+        bpm_mask = [n.startswith("BPM") for n in names]
+        x = [v for v, keep in zip(x, bpm_mask) if keep]
+        y = [v for v, keep in zip(y, bpm_mask) if keep]
+        names = [n for n, keep in zip(names, bpm_mask) if keep]
+
+        now = time.time()
         data = {
-            "x": x,
-            "y": y,
-            "names": names,
-            "found": found,
-            "x0": x0,
+            "value": {
+                "A": [v * 0.95 for v in x],
+                "B": [v * 0.90 for v in x],
+                "BPM": names,
+                "C": [v * 0.85 for v in x],
+                "D": [v * 0.80 for v in x],
+                "X": x,
+                "Y": y,
+            },
+            "timeStamp": {
+                "secondsPastEpoch": int(now),
+                "nanoseconds": int((now % 1) * 1e9),
+                "userTag": 0,
+            },
+            "alarm": {
+                "severity": 0,
+                "status": 0,
+                "message": "",
+            },
         }
         self.pv.post(Value(orbit_type, data))
 
@@ -73,10 +118,10 @@ class OrbitTwinServer:
 
 def main():
     prefix = os.environ.get("DT4ACC_PREFIX", getpass.getuser())
-    server = OrbitTwinServer(prefix + ":orbit")
+    server = OrbitTwinServer(prefix + "ORBITCC:rdBpm")
     server.start()
 
-    print(f"Orbit PV server is running on '{prefix}:orbit'")
+    print(f"Orbit PV server is running on '{prefix}:ORBITCC:rdBpm'")
     print("Press Ctrl+C to stop.")
 
     try:
