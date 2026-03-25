@@ -32,6 +32,7 @@ def startup():
     # Retrieve the device name prefix from the environment, defaulting to getpass.getuser() if not set
     prefix = os.environ.get("DT4ACC_PREFIX", getpass.getuser())
 
+    logger.warning(f"PREFIX in SERVER IS: {prefix}")
     builder.SetDeviceName(prefix)
 
     initialize_cavity_pvs(builder)  # Initialize cavity-related PVs

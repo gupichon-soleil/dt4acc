@@ -6,10 +6,11 @@ import threading
 import time
 from typing import Any, Dict, List
 
+from ...core.utils.logger import get_logger
 from p4p import Type, Value
 from p4p.server import Server
 from p4p.server.thread import SharedPV
-
+logger = get_logger()
 orbit_type = Type(
     id="epics:nt/NTTable:1.0",
     spec=[
@@ -118,6 +119,7 @@ class OrbitTwinServer:
 
 def main():
     prefix = os.environ.get("DT4ACC_PREFIX", getpass.getuser())
+    logger.warning(f"PREFIX in orbit pva IS: {prefix}")
     server = OrbitTwinServer(prefix + "ORBITCC:rdBpm")
     server.start()
 
