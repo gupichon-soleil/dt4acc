@@ -60,7 +60,7 @@ async def update_bpms_dev(dev_name, orbit_result):
     y = to_float_list(orbit_result.y)
 
     # Filter to BPM elements only
-    bpm_mask = [n.upper().startswith("BPM") for n in names]
+    bpm_mask = [n.startswith("BPM") for n in names]
     bpm_names = [n for n, keep in zip(names, bpm_mask) if keep]
     bpm_x = [v for v, keep in zip(x, bpm_mask) if keep]
     bpm_y = [v for v, keep in zip(y, bpm_mask) if keep]
@@ -123,7 +123,7 @@ class CalculationResultView:
         else:
             # Use the standard registered device name
             device_name = "R1/CTL/SOFB-01"
-            bpm_device_name = "R1/CTL/BPM"
+            bpm_device_name = "R1/DIA/BPM"
 
         try:
             await update_orbit_dev(device_name, orbit_result)

@@ -1,203 +1,64 @@
 #!/usr/bin/env python3
 """
-Simple script to list all devices in the Tango database.
+Delete all Tango devices from the Tango database.
 
-This script shows:
-1. All registered devices in the database
-2. All currently running devices
-3. Devices categorized by type (power converters, magnets, etc.)
-
-Usage:
-    python list_all_devices.py
-    
-Requirements:
-    - PyTango installed
-    - TANGO_HOST environment variable set
-    - Running Tango database
+Use with care. This removes device entries from the database.
 """
 
 import os
 import sys
-from typing import List, Dict
 
 try:
     from tango import Database
-    TANGO_AVAILABLE = True
 except ImportError:
-    print("❌ PyTango not available. Please install it: pip install PyTango")
-    TANGO_AVAILABLE = False
+    print("PyTango not available. Install it with: pip install PyTango")
+    sys.exit(1)
 
 
-def check_tango_environment():
-    """Check if Tango environment is properly set up."""
-    if not TANGO_AVAILABLE:
-        return False
-    
+def get_db() -> Database:
     tango_host = os.environ.get("TANGO_HOST")
     if not tango_host:
-        print("❌ TANGO_HOST environment variable is not set.")
-        print("   Set it like: export TANGO_HOST=127.0.0.1:10000")
-        return False
-    
+        raise RuntimeError("TANGO_HOST environment variable is not set")
+    return Database()
+
+
+def main() -> None:
     try:
-        db = Database()
+        db = get_db()
         db.get_info()
-        print(f" Connected to Tango database at {tango_host}")
-        return True
+        print(f"Connected to Tango database at {os.environ.get('TANGO_HOST')}")
     except Exception as e:
-        print(f"❌ Cannot connect to Tango database: {e}")
-        return False
+        print(f"Cannot connect to Tango database: {e}")
+        sys.exit(1)
 
-
-def get_all_registered_devices() -> List[str]:
-    """Get all devices registered in the database."""
     try:
-        db = Database()
         devices = db.get_device_name("*", "*")
-        return [str(device) for device in devices] if devices else []
+        devices = [str(d) for d in devices] if devices else []
     except Exception as e:
-        print(f"❌ Error getting registered devices: {e}")
-        return []
+        print(f"Failed to read device list: {e}")
+        sys.exit(1)
 
-
-def get_all_running_devices() -> List[str]:
-    """Get all currently running/exported devices."""
-    try:
-        db = Database()
-        devices = db.get_device_exported("*")
-        return [str(device) for device in devices] if devices else []
-    except Exception as e:
-        print(f"❌ Error getting running devices: {e}")
-        return []
-
-
-def categorize_devices(devices: List[str]) -> Dict[str, List[str]]:
-    """Categorize devices by type based on their names."""
-    categories = {
-        'Power Converters': [],
-        'Magnets': [],
-        'BPM': [],
-        'Cavities': [],
-        'Twiss/Orbit': [],
-        'Master Clock': [],
-        'Other PVs': [],
-        'Unknown': []
-    }
-    
-    for device in devices:
-        device_name = device.lower()
-        if 'power_converter_' in device_name:
-            categories['Power Converters'].append(device)
-        elif 'magnet_' in device_name:
-            categories['Magnets'].append(device)
-        elif 'bpm' in device_name:
-            categories['BPM'].append(device)
-        elif 'cavity' in device_name:
-            categories['Cavities'].append(device)
-        elif 'sofb-01' in device_name:
-            categories['Twiss/Orbit'].append(device)
-        elif 'master_clock' in device_name:
-            categories['Master Clock'].append(device)
-        elif 'other_pvs' in device_name:
-            categories['Other PVs'].append(device)
-        else:
-            categories['Unknown'].append(device)
-    
-    return categories
-
-
-def print_device_list(title: str, devices: List[str], show_all: bool = False):
-    """Print a formatted list of devices."""
-    print(f"\n{'='*60}")
-    print(f" {title}")
-    print(f"{'='*60}")
-    print(f"Total devices: {len(devices)}")
-    
     if not devices:
-        print("   No devices found")
+        print("No devices found.")
         return
-    
-    # Show devices
-    devices_to_show = devices if show_all or len(devices) <= 20 else devices[:20]
-    
-    for i, device in enumerate(devices_to_show, 1):
-        print(f"   {i:2d}. {device}")
-    
-    if not show_all and len(devices) > 20:
-        print(f"   ... and {len(devices) - 20} more devices")
-        print(f"   (Use show_all=True to see all devices)")
 
+    print(f"Found {len(devices)} devices. Deleting them now...")
 
-def print_categorized_devices(categories: Dict[str, List[str]]):
-    """Print devices organized by category."""
-    print(f"\n{'='*60}")
-    print(" DEVICES BY CATEGORY")
-    print(f"{'='*60}")
-    
-    total_devices = sum(len(devices) for devices in categories.values())
-    print(f"Total devices: {total_devices}")
-    
-    for category, devices in categories.items():
-        if devices:
-            print(f"\n {category}: {len(devices)} devices")
-            # Show first few examples
-            for i, device in enumerate(devices[:5], 1):
-                print(f"   {i}. {device}")
-            if len(devices) > 5:
-                print(f"   ... and {len(devices) - 5} more")
+    deleted = 0
+    failed = 0
 
+    for device in devices:
+        try:
+            print(f"Deleting {device}")
+            db.delete_device(device)
+            deleted += 1
+        except Exception as e:
+            print(f"Failed to delete {device}: {e}")
+            failed += 1
 
-def main():
-    """Main function to list all devices."""
-
-    
-    # Check Tango environment
-    if not check_tango_environment():
-        return
-    
- 
-    
-    # Get all registered devices
-    registered_devices = get_all_registered_devices()
-    print_device_list("ALL REGISTERED DEVICES", registered_devices)
-    
-    # Get all running devices
-    running_devices = get_all_running_devices()
-    print_device_list("CURRENTLY RUNNING DEVICES", running_devices)
-    
-    # Show categorized view of running devices
-    if running_devices:
-        categories = categorize_devices(running_devices)
-        print_categorized_devices(categories)
-    
-    # Summary
-    print(f"\n{'='*60}")
-    print(" SUMMARY")
-    print(f"{'='*60}")
-    print(f"• Total registered devices: {len(registered_devices)}")
-    print(f"• Currently running devices: {len(running_devices)}")
-    
-    if registered_devices:
-        running_percentage = (len(running_devices) / len(registered_devices)) * 100
-        print(f"• Devices currently running: {running_percentage:.1f}%")
-    
-    # Show power converters and magnets specifically
-    if running_devices:
-        categories = categorize_devices(running_devices)
-        power_converters = categories.get('Power Converters', [])
-        magnets = categories.get('Magnets', [])
-        
-        print(f"\n Power Converters found: {len(power_converters)}")
-        for pc in power_converters:
-            print(f"   • {pc}")
-            
-        print(f"\n Magnets found: {len(magnets)}")
-        for magnet in magnets:
-            print(f"   • {magnet}")
-    
-    print(f"\n{'='*60}")
-    print(" Device listing completed")
-    print(f"{'='*60}")
+    print("\nDone.")
+    print(f"Deleted: {deleted}")
+    print(f"Failed : {failed}")
 
 
 if __name__ == "__main__":

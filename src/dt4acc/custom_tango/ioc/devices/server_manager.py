@@ -274,7 +274,7 @@ def main():
         daemon=True,
         name="magnet-heartbeat-thread",
     )
-    hb_thread.start()
+    # hb_thread.start()
     logger.warning("Magnet monitor/heartbeat thread started.")
 
     def shutdown(*_):

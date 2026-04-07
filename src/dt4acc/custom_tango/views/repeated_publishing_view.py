@@ -18,7 +18,7 @@ logger = get_logger()
 _ALLOWED_VIRTUAL_DEVICES = {
     "R1/CTL/SOFB-01",
     "R1/DIA/TUMON-01",
-    "R1/CTL/BPM"
+    "R1/DIA/BPM"
 }
 
 

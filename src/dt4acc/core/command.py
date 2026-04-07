@@ -83,6 +83,8 @@ class UpdateManager:
             resolve layring violation
         """
         uuid = getattr(lat_elem_prop, "uuid", None)
+        if uuid is None:
+            uuid = getattr(lat_elem_prop, 'element_name', None)
         proxy = self.acc_mgr.accelerator.proxy_factory.get(lat_elem_prop.element_name,uuid=uuid)
         val = proxy.peek(property_id=lat_elem_prop.property)
         return val
